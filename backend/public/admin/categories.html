@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Kategori | Kammari Admin</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link href="/admin/css/admin.css" rel="stylesheet">
+  <link href="/admin/css/admin-shell.css" rel="stylesheet">
+
+  <script defer src="/admin/js/categories.js"></script>
+  <script defer src="/admin/js/admin-shell.js"></script>
+</head>
+
+<body data-admin-title="Kelola Kategori">
+<div class="owner-layout">
+
+  <aside aria-label="Navigasi Admin" class="sidebar" id="sidebar">
+    <div class="sidebar-main">
+
+      <a aria-label="Kammari Admin Portal" class="sidebar-brand" href="/admin/dashboard.html">
+        <span aria-label="KAMMARI" class="brand-logo" role="img"></span>
+        <span class="brand-subtitle">ADMIN PORTAL</span>
+      </a>
+
+      <p class="sidebar-label">MENU UTAMA</p>
+
+      <nav aria-label="Menu Admin" class="sidebar-nav">
+
+        <a class="nav-link" href="/admin/dashboard.html">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <rect height="8" rx="1" width="8" x="3" y="3"></rect>
+            <rect height="5" rx="1" width="8" x="13" y="3"></rect>
+            <rect height="11" rx="1" width="8" x="13" y="10"></rect>
+            <rect height="8" rx="1" width="8" x="3" y="13"></rect>
+          </svg>
+          <span>Dashboard</span>
+        </a>
+
+        <a class="nav-link" href="/admin/menu.html">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+          <span>Kelola Menu</span>
+        </a>
+
+        <a aria-current="page" class="nav-link active" data-primary-admin href="/admin/categories.html">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M4 5h16M4 12h10M4 19h16"></path>
+          </svg>
+          <span>Kelola Kategori</span>
+        </a>
+
+        <a class="nav-link" href="/admin/event.html">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <rect height="16" rx="2" width="18" x="3" y="5"></rect>
+            <path d="M7 3v4M17 3v4M3 10h18"></path>
+          </svg>
+          <span>Kelola Event</span>
+        </a>
+
+        <a class="nav-link" href="/admin/facility.html">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M4 21V7l8-4 8 4v14"></path>
+            <path d="M9 21v-7h6v7"></path>
+          </svg>
+          <span>Kelola Fasilitas</span>
+        </a>
+
+        <a class="nav-link" data-primary-admin href="/admin/accounts.html">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="9" cy="8" r="3"></circle>
+            <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"></path>
+            <path d="M16 11a3 3 0 1 0 0-6"></path>
+            <path d="M18 14c1.8.7 3 2.4 3 4.4V20"></path>
+          </svg>
+          <span>Manajemen Akun</span>
+        </a>
+
+        <a class="nav-link" href="/admin/profile.html">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path>
+          </svg>
+          <span>Profil Admin</span>
+        </a>
+
+      </nav>
+    </div>
+
+    <div class="sidebar-bottom">
+
+      <a class="admin-website-link" href="/index.html" rel="noopener" target="_blank">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M14 4h6v6"></path>
+          <path d="M20 4l-9 9"></path>
+          <path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"></path>
+        </svg>
+        <span>Lihat Website</span>
+      </a>
+
+      <button class="logout-button" id="logoutButton" type="button">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M10 17l5-5-5-5"></path>
+          <path d="M15 12H3"></path>
+          <path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"></path>
+        </svg>
+        <span>Keluar</span>
+      </button>
+
+      <small>© 2026 Kammari</small>
+    </div>
+  </aside>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="main-wrapper">
+    <main class="admin-page">
+
+      <section class="admin-page-header">
+        <div>
+          <p class="eyebrow">MENU MANAGEMENT</p>
+          <h1>Kelola Kategori</h1>
+          <p>Atur kelompok kategori makanan dan minuman yang digunakan pada menu Kammari.</p>
+        </div>
+      </section>
+
+      <section class="facility-toolbar">
+        <div class="field-group grow">
+          <label for="categorySearch">Cari kategori</label>
+          <input
+            id="categorySearch"
+            type="search"
+            placeholder="Cari nama kategori..."
+          >
+        </div>
+
+        <button class="primary-button" id="addCategoryButton" type="button">
+          ＋ Tambah Kategori
+        </button>
+      </section>
+
+      <section class="admin-panel">
+
+        <div class="list-heading">
+          <h3>Daftar Kategori</h3>
+          <span id="categoryCount">Memuat kategori...</span>
+        </div>
+
+        <p
+          aria-live="polite"
+          class="status-text"
+          id="categoryStatus"
+          role="status"
+        ></p>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Nama Kategori</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+
+            <tbody id="categoryTableBody">
+              <tr>
+                <td class="empty-state" colspan="2">
+                  Memuat kategori...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- MODAL TAMBAH / EDIT KATEGORI -->
+<div class="admin-modal-backdrop" hidden id="categoryModal">
+
+  <section
+    aria-labelledby="categoryModalTitle"
+    aria-modal="true"
+    class="admin-modal"
+    role="dialog"
+  >
+
+    <h2 id="categoryModalTitle">Tambah Kategori</h2>
+
+    <p class="modal-subtitle">
+      Kategori akan tersedia pada form menu setelah disimpan.
+    </p>
+
+    <form class="admin-form" id="categoryForm">
+
+      <div class="admin-form-grid">
+
+        <div class="field-group full">
+          <label for="categoryName">Nama Kategori</label>
+          <input
+            id="categoryName"
+            type="text"
+            maxlength="150"
+            placeholder="Contoh: Makanan Utama"
+            required
+          >
+        </div>
+
+      </div>
+
+      <p
+        class="status-text"
+        id="categoryFormMessage"
+        role="status"
+        aria-live="polite"
+      ></p>
+
+      <div class="admin-modal-actions">
+
+        <button
+          class="secondary-button"
+          id="cancelCategory"
+          type="button"
+        >
+          Batal
+        </button>
+
+        <button
+          class="primary-button"
+          id="saveCategory"
+          type="submit"
+        >
+          Simpan Kategori
+        </button>
+
+      </div>
+    </form>
+
+  </section>
+</div>
+
+</body>
+</html>

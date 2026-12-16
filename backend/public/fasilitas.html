@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fasilitas | Kammari Cafe</title>
+  <meta name="description" content="Fasilitas dan tata ruang Kammari di Gresik dan Surabaya.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Hanken+Grotesk:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- ?v= : naikkan angkanya setiap CSS diubah supaya browser tidak memakai cache lama -->
+  <link rel="stylesheet" href="css/base.css?v=11">
+  <link rel="stylesheet" href="css/fasilitas.css?v=11">
+
+</head>
+
+<body data-page="fasilitas">
+  <header id="site-header"></header>
+
+  <main>
+
+
+    <!-- HERO FASILITAS -->
+    <section class="kf-hero" id="kf-hero">
+
+      <!-- Foto background dari database -->
+      <div class="kf-hero__photos" aria-hidden="true">
+        <img class="kf-hero__image" alt="" hidden>
+        <img class="kf-hero__image" alt="" hidden>
+      </div>
+
+      <!-- Gradasi agar tulisan terbaca -->
+      <div class="kf-hero__veil" aria-hidden="true"></div>
+
+      <div class="wrap kf-hero__body">
+
+        <h1>
+          Fasilitas dan<br>
+          Tata Ruang<br>
+          <span class="kammari-logo" role="img" aria-label="Kammari"></span>
+        </h1>
+
+        <p class="kf-hero__description">
+          Dua cabang, dua suasana berbeda.
+          Temukan ruang yang nyaman untuk bekerja,
+          berbagi cerita, dan menikmati waktu di Kammari.
+        </p>
+
+        <!-- Tombol ke bagian detail cabang -->
+        <nav class="kf-hero__actions" aria-label="Jelajahi cabang">
+          <a href="#galeri-gresik" class="btn btn--solid">
+            Jelajahi Gresik
+          </a>
+
+          <a href="#galeri-surabaya" class="btn btn--light">
+            Jelajahi Surabaya
+          </a>
+        </nav>
+
+      </div>
+
+      <!-- Navigasi slideshow -->
+      <div class="kf-hero__footer wrap">
+
+        <div class="kf-hero__photo-info">
+          <span>SUASANA KAMMARI</span>
+          <strong id="kf-photo-name" aria-live="polite">
+            Memuat galeri...
+          </strong>
+          <p id="kf-photo-status" role="status"></p>
+        </div>
+
+        <div class="kf-hero__controls">
+          <span id="kf-photo-count" class="kf-hero__count"></span>
+
+          <button type="button" class="kf-hero__arrow" id="kf-hero-prev" aria-label="Foto sebelumnya">
+            &#8249;
+          </button>
+
+          <div class="kf-hero__dots" id="kf-hero-dots" aria-label="Indikator foto"></div>
+
+          <button type="button" class="kf-hero__arrow" id="kf-hero-next" aria-label="Foto berikutnya">
+            &#8250;
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Gresik -->
+    <section class="section" id="galeri-gresik">
+      <div class="wrap">
+
+        <div class="venue__intro">
+          <span class="kicker">Jl. Samanhudi No.17, Gresik</span>
+          <h2 class="h-lg">
+            Gresik, tempat cerita dan <em>halaman bersama</em>
+          </h2>
+          <p class="lede">
+            Berawal dari rumah tua dengan sentuhan arsitektur tempo dulu, Kammari Gresik hadir 
+            sebagai ruang yang memadukan kopi, seni, dan budaya. Lebih dari sekadar kafe, tempat ini 
+            menjadi ruang kolektif untuk berkumpul, berkarya, dan menikmati cerita.
+          </p>
+        </div>
+
+        <div class="venue">
+
+          <div class="venue__main">
+
+
+            <!-- Carousel foto utama Gresik -->
+            <div class="facility-carousel" id="facility-carousel">
+
+              <button class="facility-carousel__arrow facility-carousel__arrow--prev" id="facility-prev" type="button"
+                aria-label="Foto sebelumnya">
+                &#10094;
+              </button>
+
+              <div class="facility-carousel__stage" id="facility-stage">
+                <p class="facility-carousel__loading">
+                  Memuat foto Gresik...
+                </p>
+              </div>
+
+              <button class="facility-carousel__arrow facility-carousel__arrow--next" id="facility-next" type="button"
+                aria-label="Foto berikutnya">
+                &#10095;
+              </button>
+
+            </div>
+
+            <div class="facility-carousel__meta">
+              <div class="facility-carousel__caption" id="facility-caption"></div>
+
+              <div class="facility-carousel__dots" id="facility-dots"></div>
+            </div>
+
+
+            <div class="stats">
+              <div class="stat">
+                <b>± 60</b>
+                <span>Kapasitas Pengunjung</span>
+              </div>
+              <div class="stat">
+                <b>1</b>
+                <span>Ruang Meeting dan Art Space</span>
+              </div>
+              <div class="stat">
+                <b>2</b>
+                <span>Jenis area parkir kendaraan</span>
+              </div>
+            </div>
+
+          </div>
+
+          <ul class="flist">
+
+            <li>
+              <span data-icon="users"></span>
+              <div>
+                <h3>Kapasitas Ruangan</h3>
+                <p>Dapat menampung sekitar 60 orang untuk berbagai aktivitas dan kegiatan bersama.</p>
+              </div>
+            </li>
+
+            <li>
+              <span data-icon="presentation"></span>
+              <div>
+                <h3>Ruang Meeting (AC)</h3>
+                <p>Tersedia satu ruang meeting ber-AC untuk mendukung kegiatan pertemuan dan diskusi.</p>
+              </div>
+            </li>
+
+            <li>
+              <span data-icon="palette"></span>
+              <div>
+                <h3>Art Space</h3>
+                <p>Ruang untuk mendukung kegiatan seni, kreativitas, dan aktivitas komunitas.</p>
+              </div>
+            </li>
+
+            <li>
+              <span data-icon="door"></span>
+              <div>
+                <h3>Toilet</h3>
+                <p>Fasilitas toilet untuk menunjang kenyamanan pengunjung.</p>
+              </div>
+            </li>
+
+            <li>
+              <span data-icon="car"></span>
+              <div>
+                <h3>Area Parkir</h3>
+                <p>Tersedia area parkir untuk kendaraan roda dua dan roda empat.</p>
+              </div>
+            </li>
+
+          </ul>
+        </div>
+
+        <!-- Galeri tambahan desain awal -->
+
+        <!-- GALERI GRESIK -->
+        <div class="kg-gallery" id="galeri-foto-gresik">
+
+          <div class="kg-gallery__heading">
+            <div>
+              <span class="kg-gallery__label">01 / GRESIK</span>
+              <h3>Sudut-sudut <span class="brand-word">Kammari</span> Gresik</h3>
+              <p>
+                Setiap sudut punya suasana dan cerita tersendiri.
+              </p>
+            </div>
+          </div>
+
+          <!-- Foto otomatis dari database -->
+          <div class="kg-gallery__grid" data-kg-gallery="gresik">
+            <p class="kg-gallery__message">
+              Memuat galeri Gresik...
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Surabaya -->
+    <section class="section section--tint" id="galeri-surabaya">
+      <div class="wrap">
+        <div class="venue__intro">
+          <span class="kicker">Jl. Ketintang Baru II KAV 7, Surabaya</span>
+          <h2 class="h-lg">Surabaya, ruang tenang di <em>tengah kota</em></h2>
+          <p class="lede">
+            Membawa semangat ruang kreatif Kammari ke tengah kota, 
+            cabang Surabaya hadir dengan nuansa vintage art minimalis. 
+            Perpaduan kopi, suasana nyaman, dan ruang pertemuan menjadikannya tempat untuk 
+            berbagi ide, berkreasi, dan berkumpul.</p>
+        </div>
+        <div class="venue venue--flip">
+
+          
+          <ul class="flist">
+
+            <li>
+              <span data-icon="users"></span>
+              <div>
+                <h3>Kapasitas Ruangan</h3>
+                <p>Dapat menampung sekitar 60 orang untuk berbagai aktivitas dan kegiatan bersama.</p>
+              </div>
+            </li>
+
+            <li>
+              <span data-icon="presentation"></span>
+              <div>
+                <h3>Ruang Meeting (AC)</h3>
+                <p>Tersedia dua ruang meeting ber-AC yang dapat digunakan untuk pertemuan, diskusi, dan kegiatan kelompok.</p>
+              </div>
+            </li>
+
+            <li>
+              <span data-icon="moon"></span>
+              <div>
+                <h3>Mushalla</h3>
+                <p>Tersedia fasilitas mushalla untuk menunjang kebutuhan ibadah pengunjung.</p>
+              </div>
+            </li>
+
+            <li>
+              <span data-icon="door"></span>
+              <div>
+                <h3>Toilet</h3>
+                <p>Fasilitas toilet untuk menunjang kenyamanan pengunjung selama berada di Kammari.</p>
+              </div>
+            </li>
+
+          </ul>
+          <div class="venue__main">
+
+            <!-- Carousel foto utama Surabaya -->
+            <div class="facility-carousel" id="facility-carousel-surabaya">
+
+              <button class="facility-carousel__arrow facility-carousel__arrow--prev" id="facility-prev-surabaya"
+                type="button" aria-label="Foto sebelumnya">
+                &#10094;
+              </button>
+
+              <div class="facility-carousel__stage" id="facility-stage-surabaya">
+                <p class="facility-carousel__loading">
+                  Memuat foto Surabaya...
+                </p>
+              </div>
+
+              <button class="facility-carousel__arrow facility-carousel__arrow--next" id="facility-next-surabaya"
+                type="button" aria-label="Foto berikutnya">
+                &#10095;
+              </button>
+
+            </div>
+
+            <div class="facility-carousel__meta">
+
+              <div class="facility-carousel__caption" id="facility-caption-surabaya">
+              </div>
+              <div class="facility-carousel__dots" id="facility-dots-surabaya">
+              </div>
+
+            </div>
+
+            <div class="stats">
+              <div class="stat">
+                <b>± 60</b>
+                <span>Kapasitas Pengunjung</span>
+              </div>
+              <div class="stat">
+                <b>2</b>
+                <span>Ruang Meeting</span>
+              </div>
+              <div class="stat">
+                <b>2</b>
+                <span>Jenis area parkir kendaraan</span>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- GALERI SUDUT-SUDUT KAMMARI SURABAYA -->
+        <div class="kg-gallery" id="galeri-foto-surabaya">
+
+          <div class="kg-gallery__heading">
+            <div>
+              <span class="kg-gallery__label">
+                02 / SURABAYA
+              </span>
+
+              <h3>Sudut-sudut <span class="brand-word">Kammari</span> Surabaya</h3>
+
+              <p>
+                Jelajahi setiap sudut dan suasana nyaman
+                di Kammari Surabaya.
+              </p>
+            </div>
+          </div>
+
+          <!-- Foto otomatis dari database -->
+          <div class="kg-gallery__grid" data-kg-gallery="surabaya">
+
+            <p class="kg-gallery__message">
+              Memuat galeri Surabaya...
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- Reservasi -->
+    <section class="section" style="padding-block: clamp(40px, 6vw, 80px)">
+      <div class="wrap">
+        <div class="cta">
+          <div>
+            <span class="kicker">Reservasi privat</span>
+            <h2 class="h-lg">Mau reservasi ruang rapat atau acara di<br><span class="brand-word">Kammari</span><span class="brand-dot">?</span>
+            </h2>
+            <div class="cta__btns">
+              <a class="btn btn--solid" href="" id="reserve-wa" target="_blank" rel="noopener">Hubungi kami lewat
+                WhatsApp</a>
+            </div>
+          </div>
+
+          <!-- Polaroid (kolom kanan). Ganti nama file di src untuk mengganti foto. -->
+          <div class="cta__polaroids" aria-hidden="true">
+            <figure class="polaroid polaroid--1">
+              <img src="assets/fasilitas/gresik/area-duduk-dekat-jendela.jpg" alt="" loading="lazy">
+            </figure>
+            <figure class="polaroid polaroid--2">
+              <img src="assets/fasilitas/gresik/area-baca-dan-meja.jpg" alt="" loading="lazy">
+            </figure>
+            <figure class="polaroid polaroid--3">
+              <img src="assets/fasilitas/gresik/ruang-utama-pajangan-seni.jpeg" alt="" loading="lazy">
+            </figure>
+            <figure class="polaroid polaroid--4">
+              <img src="assets/fasilitas/gresik/papan-menu-dan-dekorasi.jpg" alt="" loading="lazy">
+            </figure>
+            <figure class="polaroid polaroid--5">
+              <img src="assets/fasilitas/gresik/area-duduk-samping.jpg" alt="" loading="lazy">
+            </figure>
+            <figure class="polaroid polaroid--6">
+              <img src="assets/fasilitas/gresik/lorong-depan-kafe-malam.jpg" alt="" loading="lazy">
+            </figure>
+            <figure class="polaroid polaroid--7">
+              <img src="assets/fasilitas/gresik/area-duduk-outdoor-vintage.jpg" alt="" loading="lazy">
+            </figure>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/core.js"></script>
+  <script src="js/fasilitas.js"></script>
+  <script src="js/home.js"></script>
+  <script>
+    document.getElementById("reserve-wa").href = WA_LINK;
+  </script>
+
+</body>
+
+</html>

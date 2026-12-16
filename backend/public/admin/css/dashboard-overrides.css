@@ -1,0 +1,239 @@
+/* KAMMARI ADMIN DASHBOARD — visual refinement */
+:root {
+  --dashboard-serif: "Fraunces", Georgia, serif;
+  --dashboard-sans: "Hanken Grotesk", system-ui, sans-serif;
+}
+
+html, body, button, input, select, textarea {
+  font-family: var(--dashboard-sans);
+}
+
+/* Editorial heading system, aligned with the public Kammari website */
+.dashboard-content .welcome-content h1,
+.dashboard-content .section-heading h2 {
+  font-family: var(--dashboard-serif);
+  font-weight: 500;
+  letter-spacing: -.035em;
+}
+
+.dashboard-content .welcome-content h1 {
+  max-width: 11ch;
+  font-size: clamp(36px, 3.5vw, 52px);
+  line-height: 1.08;
+}
+
+.dashboard-content .welcome-content h1 em {
+  color: #D9A17D;
+  font-weight: 400;
+}
+
+.dashboard-content .section-heading h2 {
+  font-size: clamp(25px, 2.4vw, 32px);
+  line-height: 1.15;
+}
+
+.dashboard-content .section-eyebrow,
+.dashboard-content .welcome-label {
+  font-family: var(--dashboard-sans);
+  letter-spacing: 2px;
+}
+
+/* Compact welcome area: no redundant paragraph or CTA */
+.dashboard-content .welcome-banner {
+  min-height: 300px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.dashboard-content .welcome-content {
+  gap: 20px;
+  padding: clamp(28px, 3.4vw, 48px);
+}
+
+.dashboard-content .welcome-meta {
+  margin-top: 4px;
+  font-size: 13px;
+}
+
+.dashboard-content .welcome-visual {
+  min-height: 300px;
+}
+
+.dashboard-content .welcome-visual img {
+  object-position: center;
+}
+
+.dashboard-content .content-inner {
+  gap: 32px;
+}
+
+.dashboard-content .statistics-grid {
+  gap: 16px;
+}
+
+.dashboard-content .stat-card {
+  min-height: 116px;
+  padding: 20px 22px;
+}
+
+.dashboard-content .quick-access-grid {
+  gap: 12px;
+}
+
+.dashboard-content .quick-link {
+  min-height: 76px;
+  padding: 16px 18px;
+}
+
+/* Desktop: sidebar stays fixed and visible */
+.dashboard-layout .sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 248px;
+  min-width: 248px;
+  transform: none;
+  visibility: visible;
+}
+
+.dashboard-layout .main-wrapper {
+  margin-left: 248px;
+  min-width: 0;
+}
+
+/* Topbar is only needed when the sidebar becomes a mobile drawer */
+.dashboard-topbar {
+  display: none;
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 9px 18px;
+  border-bottom: 1px solid #E8DED3;
+  background: rgba(255, 253, 249, .96);
+  backdrop-filter: blur(10px);
+}
+
+.dashboard-topbar-title {
+  color: #2B1A12;
+  font: 600 14px var(--dashboard-sans);
+}
+
+.dashboard-topbar-title span {
+  color: #913D12;
+}
+
+.dashboard-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  padding: 0;
+  border: 1px solid #E1D6CB;
+  border-radius: 9px;
+  background: #FFFDF9;
+  color: #2B1A12;
+  cursor: pointer;
+}
+
+.dashboard-menu-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+@media (max-width: 1180px) {
+  .dashboard-content .statistics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dashboard-content .statistics-grid .stat-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 900px) {
+  .dashboard-topbar {
+    display: flex;
+  }
+
+  .dashboard-menu-toggle {
+    display: inline-flex;
+  }
+
+  .dashboard-layout .sidebar {
+    z-index: 100;
+    width: min(248px, 86vw);
+    min-width: 0;
+    transform: translateX(-102%);
+    visibility: hidden;
+    transition: transform .22s ease, visibility .22s ease;
+  }
+
+  .dashboard-layout .sidebar.open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .dashboard-layout .main-wrapper {
+    margin-left: 0;
+  }
+
+  body.nav-open {
+    overflow: hidden;
+  }
+
+  body.nav-open .sidebar-backdrop {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .dashboard-content .welcome-banner {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-content .welcome-visual {
+    order: -1;
+    min-height: 0;
+    aspect-ratio: 16 / 8;
+  }
+}
+
+@media (max-width: 760px) {
+  .dashboard-content {
+    padding: 22px 16px 34px;
+  }
+
+  .dashboard-content .statistics-grid,
+  .dashboard-content .quick-access-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-content .statistics-grid .stat-card:last-child {
+    grid-column: auto;
+  }
+
+  .dashboard-content .welcome-content {
+    padding: 26px 22px;
+  }
+
+  .dashboard-content .welcome-content h1 {
+    font-size: clamp(34px, 9vw, 44px);
+  }
+
+  .dashboard-content .stat-card {
+    min-height: 104px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-layout .sidebar {
+    transition: none;
+  }
+}

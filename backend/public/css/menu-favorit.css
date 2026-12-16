@@ -1,0 +1,289 @@
+/* menu-favorit.css — muat SETELAH home.css (dan setelah css lain di index.html).
+   Carousel piring berputar untuk section "Menu yang paling sering dipesan".
+   Semua ukuran memakai cqw (persen lebar section), jadi proporsinya tetap walau html memakai zoom. */
+
+.mf {
+  --mf-left: #9b5b3d;       /* sisi kiri: terakota */
+  --mf-right: #eadccc;      /* sisi kanan: krem */
+  --mf-ink: #432d22;
+  --mf-muted: #806553;
+  --mf-cream: #fff6ea;
+  --mf-dur: .95s;
+  --mf-ease: cubic-bezier(.6, 0, .2, 1);
+
+  position: relative;
+  overflow: hidden;
+  container: mf / inline-size;
+  color: var(--mf-ink);
+}
+
+/* Dua warna latar: kiri terakota, kanan krem */
+.mf__bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--mf-left) 0 50%, var(--mf-right) 50% 100%);
+}
+
+.mf__stage {
+  /* Geometri roda piring */
+  --d: 24cqw;          /* diameter piring */
+  --mf-x: 28cqw;       /* jarak mendatar piring kiri/kanan dari pusat roda */
+  --mf-top: 26cqw;     /* tinggi pusat piring teratas dari atas */
+  --mf-cx: 47cqw;      /* posisi mendatar pusat roda */
+  --R: calc(var(--mf-x) * var(--k, 1.1547));   /* radius roda; --k diisi JS sesuai jumlah piring */
+
+  position: relative;
+  height: clamp(520px, 46cqw, 1100px);
+}
+
+.mf__art {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y;
+}
+
+/* ---------- Tulisan besar di belakang piring ---------- */
+.mf-tag {
+  position: absolute;
+  z-index: 3;
+  left: 4cqw;
+  top: 2.8cqw;
+  color: rgb(255 246 234 / 85%);
+  font: 600 11px/1 var(--sans);
+  letter-spacing: .18em;
+}
+
+/* Kotak pemotong: tulisan hanya terlihat di sisi kiri (seperti teks putih yang "hilang" di sisi putih pada video) */
+.mf-titlebox {
+  position: absolute;
+  z-index: 0;
+  inset: 0 auto 0 0;
+  width: 50cqw;
+  overflow: hidden;
+  pointer-events: none;
+}
+.mf .mf-titlebox .mf-bigtitle {
+  position: absolute;
+  left: 4cqw;                 /* sama dengan .mf-tag, jadi sejajar dengan "GOOD FOOD..." */
+  right: auto;
+  top: 11cqw;
+  rotate: none;               /* hapus kemiringan lama agar tepi kiri benar-benar lurus */
+  text-align: left;
+  font: 700 6cqw/1.1 var(--serif);
+  letter-spacing: -.02em;
+  color: var(--mf-cream);
+  text-shadow: .15cqw .3cqw .9cqw rgb(60 25 10 / 30%);
+  white-space: nowrap;
+  user-select: none;
+}
+.mf .mf-titlebox .mf-bigtitle span {
+  display: block;
+  margin: 0;
+  padding: 0;                 /* padding-left lama membuat baris kedua menjorok */
+}
+
+/* ---------- Roda piring ---------- */
+.mf-wheel {
+  position: absolute;
+  z-index: 2;
+  left: var(--mf-cx);
+  top: calc(var(--mf-top) + var(--R));
+  width: 0;
+  height: 0;
+  opacity: 0;
+  transform: rotate(var(--rotate, 0deg));
+  transition: transform var(--mf-dur) var(--mf-ease), opacity .6s ease;
+}
+.mf[data-state="ready"] .mf-wheel { opacity: 1; }
+
+/* Tiap slot diletakkan pada lingkaran: putar lalu geser ke atas sejauh R */
+.mf-slot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  width: 0;
+  height: 0;
+  transform: rotate(calc(var(--i) * var(--step, 60deg) * -1)) translateY(calc(var(--R) * -1));
+}
+.mf-slot.is-active {
+  z-index: 4;
+}
+
+/* Piring diputar balik agar tetap tegak. Durasi sama dengan roda, jadi tampak tidak berputar. */
+.mf-plate {
+  position: absolute;
+  left: calc(var(--d) / -2);
+  top: calc(var(--d) / -2);
+  width: var(--d);
+  height: var(--d);
+  overflow: hidden;
+  border: .45cqw solid var(--mf-cream);
+  border-radius: 50%;
+  background: var(--mf-cream);
+  box-shadow: 0 1.4cqw 3.4cqw rgb(43 26 18 / 30%);
+  cursor: pointer;
+  transform: rotate(calc(var(--i) * var(--step, 60deg) - var(--rotate, 0deg))) scale(var(--mf-scale, 1));
+  transition: transform var(--mf-dur) var(--mf-ease), opacity .4s ease, box-shadow .4s ease, border-color .4s ease;
+}
+.mf-plate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mf-plate.is-empty {
+  display: grid;
+  place-items: center;
+  background: var(--mf-ink);
+  color: var(--mf-cream);
+  font: 400 4cqw/1 var(--serif);
+}
+
+/* ---------- Tombol panah ---------- */
+.mf-arrow {
+  position: absolute;
+  z-index: 6;
+  top: 29cqw;
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 3.6cqw, 64px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--mf-cream);
+  cursor: pointer;
+  transition: transform .2s ease, opacity .2s ease;
+}
+.mf-arrow:hover { transform: scale(1.14); opacity: .85; }
+.mf-arrow svg { width: 56%; height: 56%; filter: drop-shadow(0 2px 6px rgb(43 26 18 / 45%)); }
+.mf-arrow--prev { left: 5cqw; }
+.mf-arrow--next { left: 85cqw; color: var(--mf-left); }
+.mf-arrow--next svg { filter: none; }
+.mf-arrow[hidden],
+.mf[data-state="loading"] .mf-arrow,
+.mf[data-state="error"] .mf-arrow { display: none; }
+
+/* ---------- Panel info (kanan) ---------- */
+.mf-info {
+  position: absolute;
+  z-index: 5;
+  left: 61cqw;       /* di kanan tepi piring teratas (berakhir di ±59cqw) */
+  right: 5cqw;
+  top: 4cqw;
+}
+.mf-eyebrow {
+  margin: 0;
+  color: var(--mf-muted);
+  font: 600 11px/1.4 var(--sans);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.mf-caption {
+  max-width: 46ch;
+  margin: .5rem 0 0;
+  color: var(--mf-muted);
+  font-size: .9rem;
+  line-height: 1.6;
+}
+.mf-status { margin: 2.4cqw 0 0; color: var(--mf-muted); font-size: .95rem; }
+.mf[data-state="ready"] .mf-status { display: none; }
+
+.mf-item {
+  margin-top: 1.6cqw;
+  transition: opacity .35s ease, filter .35s ease, translate .35s ease;
+}
+.mf-item.is-swap { opacity: 0; filter: blur(8px); translate: 0 .8rem; }   /* teks lama memudar, teks baru muncul dari blur */
+.mf-count {
+  display: block;
+  margin-bottom: 1rem;
+  color: var(--mf-muted);
+  font: 600 clamp(.75rem, .8cqw, 1rem)/1 var(--sans);
+  letter-spacing: .16em;
+}
+.mf-item h3 {
+  margin: 0;
+  color: var(--mf-left);
+  font: 700 clamp(2.2rem, 4.2cqw, 5rem)/1.1 var(--serif);
+  letter-spacing: -.02em;
+}
+.mf-price {
+  display: block;
+  margin-top: .7rem;
+  color: var(--mf-ink);
+  font: 600 clamp(1.15rem, 1.7cqw, 2rem) var(--sans);
+}
+.mf-desc {
+  display: -webkit-box;
+  max-width: 40ch;
+  margin-top: 1rem;
+  overflow: hidden;
+  color: var(--mf-ink);
+  font-size: clamp(1rem, 1.25cqw, 1.45rem);
+  line-height: 1.7;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+.mf-btn {
+  display: inline-flex;
+  margin-top: 1.6rem;
+  padding: .95em 2.2em;
+  border-radius: 999px;
+  background: var(--mf-left);
+  color: var(--mf-cream);
+  font: 600 clamp(.95rem, 1.05cqw, 1.2rem) var(--sans);
+  text-decoration: none;
+  transition: background .2s ease, transform .2s ease;
+}
+.mf-btn:hover { background: #84482e; transform: translateY(-2px); }
+.mf-arrow:focus-visible,
+.mf-btn:focus-visible { outline: 2px solid var(--mf-ink); outline-offset: 3px; }
+
+/* ---------- Tablet dan HP: tumpuk ke bawah ---------- */
+@container mf (max-width: 1000px) {
+  .mf__bg { background: linear-gradient(180deg, var(--mf-left) 0 66cqw, var(--mf-right) 66cqw 100%); }
+
+  .mf__stage {
+    --d: 38cqw;
+    --mf-x: 31cqw;
+    --mf-top: 33cqw;
+    --mf-cx: 50cqw;
+    height: auto;
+  }
+  /* overflow: hidden memotong piring yang berada di bawah roda, seperti tepi section di desktop */
+  .mf__art { position: relative; inset: auto; height: 66cqw; overflow: hidden; }
+
+  .mf-tag { left: 5cqw; top: 3cqw; }
+  .mf-titlebox { width: 100%; }
+  .mf-bigtitle { top: 6.5cqw; font-size: 6.8cqw; }
+  .mf-bigtitle span { display: inline; margin-left: .28em; }   /* jadi satu baris: "Menu Favorit" */
+  .mf-bigtitle { left: 5cqw; right: auto; text-align: left; }
+  .mf-bigtitle span { margin-left: 0; padding-left: 0; }
+  .mf .mf-titlebox .mf-bigtitle { left: 5cqw; top: 6.5cqw; font-size: 6.8cqw; }
+  .mf-arrow { top: 45cqw; width: clamp(40px, 11cqw, 56px); color: var(--mf-cream); }
+  .mf-arrow--prev { left: 2cqw; }
+  .mf-arrow--next { left: auto; right: 2cqw; color: var(--mf-cream); }
+  .mf-arrow--next svg { filter: drop-shadow(0 2px 6px rgb(43 26 18 / 55%)); }
+
+  .mf-slot:not(.is-active) .mf-plate {
+    --mf-scale: .84;
+    opacity: .72;
+  }
+  .mf-slot.is-active .mf-plate {
+    --mf-scale: 1.12;
+    opacity: 1;
+    border-color: #fff;
+    box-shadow: 0 0 0 .8cqw rgb(255 246 234 / 35%), 0 2cqw 4.4cqw rgb(43 26 18 / 48%);
+  }
+
+  .mf-info { position: static; max-width: 640px; margin-inline: auto; padding: 7cqw 6cqw 9cqw; }
+  .mf-item { margin-top: 5cqw; }
+  .mf-item h3 { font-size: clamp(1.7rem, 7cqw, 2.4rem); }
+  .mf-desc { font-size: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mf-wheel, .mf-plate, .mf-item, .mf-arrow, .mf-btn { transition: none; }
+}

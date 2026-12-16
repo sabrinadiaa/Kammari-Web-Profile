@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portal Pengelolaan Kammari Café & Roastery">
+
+  <title>Login Admin | Kammari</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="/admin/css/admin.css">
+
+  <script src="/admin/js/login.js" defer></script>
+  <script src="/admin/js/admin-shell.js" defer></script>
+</head>
+
+<body>
+
+  <main class="login-page">
+
+    <section class="login-shell" aria-label="Login Admin Kammari">
+
+      <!-- VISUAL KAMMARI -->
+      <div class="login-visual">
+
+        <img
+          class="visual-image"
+          src="/assets/fasilitas/gresik/ruang-utama-dan-meja-bar.jpg"
+          alt="Suasana interior Kammari Café"
+          loading="eager"
+        >
+
+        <div class="visual-overlay" aria-hidden="true"></div>
+
+        <div class="visual-brand">
+          <div
+            class="kammari-wordmark-mask"
+            role="img"
+            aria-label="KAMMARI">
+          </div>
+        </div>
+
+        <div class="visual-location">
+          <span>GRESIK</span>
+          <span class="location-dot">·</span>
+          <span>SURABAYA</span>
+        </div>
+
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div class="login-panel">
+
+        <div class="login-panel-inner">
+
+          <header class="login-header">
+
+            <p class="form-eyebrow">KAMMARI MANAGEMENT</p>
+
+            <h1 class="form-title">Login Admin</h1>
+
+            <p class="form-subtitle">
+              Masuk untuk mengelola Kammari.
+            </p>
+
+          </header>
+
+          <form
+            id="loginForm"
+            class="login-form"
+            method="post"
+          >
+
+            <!-- USERNAME -->
+            <div class="field-group">
+
+              <label for="email">Username</label>
+
+              <input
+                type="text"
+                id="email"
+                name="email"
+                placeholder="Masukkan username atau email"
+                autocomplete="username"
+                spellcheck="false"
+                autocapitalize="none"
+                required
+              >
+
+            </div>
+
+            <!-- PASSWORD -->
+            <div class="field-group">
+
+              <label for="password">Password</label>
+
+              <div class="password-field">
+
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  placeholder="Masukkan password"
+                  autocomplete="current-password"
+                  required
+                >
+
+                <button
+                  type="button"
+                  id="togglePassword"
+                  class="toggle-password"
+                  aria-label="Tampilkan password"
+                  aria-pressed="false"
+                >
+                  Lihat
+                </button>
+
+              </div>
+
+            </div>
+
+            <!-- LOGIN MESSAGE -->
+            <p
+              id="loginMessage"
+              class="login-message"
+              role="status"
+              aria-live="polite">
+            </p>
+
+            <!-- LOGIN BUTTON -->
+            <button
+              type="submit"
+              id="loginButton"
+              class="login-button"
+            >
+
+              <span>Masuk</span>
+
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14"/>
+                <path d="m13 6 6 6-6 6"/>
+              </svg>
+
+            </button>
+
+          </form>
+
+          
+        </div>
+
+      </div>
+
+    </section>
+
+    <footer class="copyright">
+      © Admin Portal Kammari
+    </footer>
+
+  </main>
+
+</body>
+</html>

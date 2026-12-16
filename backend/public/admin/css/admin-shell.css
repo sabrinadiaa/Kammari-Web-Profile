@@ -1,0 +1,166 @@
+
+/* ==========================================
+   KAMMARI ADMIN - HEADERLESS LAYOUT
+   Semua halaman Admin
+========================================== */
+
+/* Hapus seluruh header */
+.topbar,
+.dashboard-topbar,
+.admin-topbar {
+    display: none !important;
+}
+
+/* Layout desktop */
+.main-wrapper {
+    display: block !important;
+    position: relative;
+    width: calc(100% - 260px) !important;
+    min-width: 0 !important;
+    min-height: 100vh;
+    margin-left: 260px !important;
+    padding-top: 0 !important;
+    box-sizing: border-box;
+}
+
+/* Konten langsung dimulai dari atas */
+.main-wrapper > .admin-page,
+.main-wrapper > .dashboard-content,
+.main-wrapper > .owner-content {
+    margin-top: 0 !important;
+    min-width: 0;
+}
+
+/* Jangan tampilkan tombol mobile di desktop */
+.mobile-nav-toggle {
+    display: none !important;
+}
+
+/* ==========================================
+   MOBILE NAVIGATION
+========================================== */
+
+@media (max-width: 900px) {
+
+    .main-wrapper {
+        width: 100% !important;
+        margin-left: 0 !important;
+        padding-top: 0 !important;
+    }
+
+    /* Sidebar tersembunyi sebelum dibuka */
+    .sidebar {
+        position: fixed !important;
+        top: 0;
+        bottom: 0;
+        left: 0;
+
+        width: 270px !important;
+        max-width: 85vw;
+
+        height: 100dvh !important;
+        min-height: 0 !important;
+
+        z-index: 1300 !important;
+
+        transform: translateX(-100%);
+        transition: transform .25s ease;
+
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+    }
+
+    .sidebar.open,
+    .sidebar.is-open {
+        transform: translateX(0) !important;
+    }
+
+    /* Tombol hamburger mengambang */
+    .mobile-nav-toggle {
+        display: flex !important;
+
+        position: fixed !important;
+        top: 14px;
+        left: 14px;
+
+        width: 44px;
+        height: 44px;
+
+        align-items: center;
+        justify-content: center;
+
+        padding: 0;
+
+        border: 1px solid #E5DDD5;
+        border-radius: 11px;
+
+        background: #FFFEFC;
+        color: #382218;
+
+        box-shadow: 0 3px 12px rgba(48, 27, 18, .12);
+
+        cursor: pointer;
+        z-index: 1200;
+
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .mobile-nav-toggle svg {
+        display: block;
+        width: 22px;
+        height: 22px;
+    }
+
+    .mobile-nav-toggle:active {
+        transform: scale(.96);
+    }
+
+    /* Lapisan belakang sidebar */
+    .sidebar-backdrop {
+        display: block !important;
+
+        position: fixed;
+        inset: 0;
+
+        background: rgba(20, 12, 8, .45);
+
+        opacity: 0;
+        visibility: hidden;
+
+        transition: opacity .25s ease, visibility .25s ease;
+
+        z-index: 1250;
+    }
+
+    body.nav-open .sidebar-backdrop {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* Konten tidak tertutup tombol hamburger */
+    .main-wrapper > .admin-page,
+    .main-wrapper > .dashboard-content,
+    .main-wrapper > .owner-content {
+        padding-top: 72px !important;
+    }
+
+}
+
+/* ==========================================
+   MOBILE KECIL
+========================================== */
+
+@media (max-width: 480px) {
+
+    .sidebar {
+        width: 260px !important;
+    }
+
+    .mobile-nav-toggle {
+        top: 12px;
+        left: 12px;
+        width: 42px;
+        height: 42px;
+    }
+
+}
