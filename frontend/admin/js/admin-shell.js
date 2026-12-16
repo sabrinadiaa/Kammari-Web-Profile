@@ -59,11 +59,6 @@
       <path d="M18 14c1.8.7 3 2.4 3 4.4V20"/>
     `,
 
-    profile: `
-      <circle cx="12" cy="8" r="4"/>
-      <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>
-    `,
-
     external: `
       <path d="M14 4h6v6M20 4l-9 9"/>
       <path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/>
@@ -102,8 +97,7 @@
     ["categories", "Kelola Kategori", "/admin/categories.html", "primary"],
     ["event", "Kelola Event", "/admin/event.html"],
     ["facility", "Kelola Fasilitas", "/admin/facility.html"],
-    ["accounts", "Manajemen Akun", "/admin/accounts.html", "primary"],
-    ["profile", "Profil Admin", "/admin/profile.html"]
+    ["accounts", "Manajemen Akun", "/admin/accounts.html", "primary"]
   ];
 
   const current = path.split("/").pop();

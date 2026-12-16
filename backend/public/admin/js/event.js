@@ -731,10 +731,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     closeForm();
 
-    // Event baru otomatis berlaku untuk semua cabang.
+    // Event baru otomatis berlaku untuk semua cabang dan langsung disiapkan tampil (upcoming).
     editingBranchId = null;
 
-    statusInput.value = "draft";
+    statusInput.value = "upcoming";
 
     showForm();
 
@@ -774,7 +774,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     titleInput.value = detail.title || "";
 
-    statusInput.value = detail.status || "draft";
+    statusInput.value = statusLabels[detail.status]
+      ? detail.status
+      : "upcoming";
 
     startInput.value = toDateInput(detail.startAt);
 

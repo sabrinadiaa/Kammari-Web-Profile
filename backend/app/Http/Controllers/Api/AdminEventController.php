@@ -124,11 +124,10 @@ class AdminEventController extends Controller
 
     public function destroy(int $id)
     {
-        if (!DB::selectOne("SELECT id FROM events WHERE id = ? LIMIT 1", [$id])) {
+        $deleted = DB::delete("DELETE FROM events WHERE id = ?", [$id]);
+        if ($deleted === 0) {
             return response()->json(['message' => 'Event tidak ditemukan'], 404);
         }
-
-        DB::update("UPDATE events SET status = 'cancelled' WHERE id = ?", [$id]);
 
         return response()->noContent();
     }

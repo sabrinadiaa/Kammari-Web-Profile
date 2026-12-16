@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Waktu pembuatan: 25 Nov 2026 pada 09.51
+-- Waktu pembuatan: 16 Des 2026 pada 08.29
 -- Versi server: 10.4.32-MariaDB
 -- Versi PHP: 8.2.12
 
@@ -83,7 +83,7 @@ CREATE TABLE `branch_facilities` (
 --
 
 INSERT INTO `branch_facilities` (`id`, `branch_id`, `name`, `description`, `image`, `icon`, `type`, `is_available`, `sort_order`, `created_at`, `updated_at`) VALUES
-(1, 1, 'Sudut Duduk Kursi Kayu', 'Dokumentasi fasilitas dan suasana Kammari', 'assets/fasilitas/gresik/sudut-duduk-kursi-kayu.jpg', NULL, 'highlight', 1, 79, '2026-11-12 07:37:56', '2026-11-12 07:37:56'),
+(1, 1, 'Sudut Duduk Kursi Kayu', 'Dokumentasi fasilitas dan suasana', 'assets/fasilitas/gresik/sudut-duduk-kursi-kayu.jpg', NULL, 'highlight', 1, 79, '2026-11-12 07:37:56', '2026-12-14 04:34:08'),
 (2, 1, 'Area Baca dan Meja', 'Dokumentasi fasilitas dan suasana Kammari', 'assets/fasilitas/gresik/area-baca-dan-meja.jpg', NULL, 'highlight', 1, 80, '2026-11-12 07:37:56', '2026-11-12 07:37:56'),
 (3, 1, 'Sudut Buku dan Dekorasi', 'Dokumentasi fasilitas dan suasana Kammari', 'assets/fasilitas/gresik/sudut-buku-dan-dekorasi.jpg', NULL, 'highlight', 1, 81, '2026-11-12 07:37:56', '2026-11-12 07:37:56'),
 (4, 1, 'Ruang Utama dan Meja Bar', 'Dokumentasi fasilitas dan suasana Kammari', 'assets/fasilitas/gresik/ruang-utama-dan-meja-bar.jpg', NULL, 'highlight', 1, 82, '2026-11-12 07:37:56', '2026-11-12 07:37:56'),
@@ -195,8 +195,8 @@ INSERT INTO `branch_menu_items` (`id`, `branch_id`, `category_id`, `name`, `slug
 (31, 2, 2, 'Tahu Tempe Kriuk + Telur Orak Arik Cabe Garam', 'tahu-tempe-kriuk-telur-orak-arik-cabe-garam', 'Tahu dan tempe goreng tepung, telur orak-arik, irisan cabai, dan garam.', 'assets/Makanan/snack/tahu-tempe-kriuk-telur-orak-arik-cabe-garam.png', 14000.00, 1, 0, 4, 1, '2026-10-30 14:31:00', '2026-11-11 18:20:15'),
 (32, 2, 1, 'Mee Goreng', 'mee-goreng', 'Mie yang diracik dengan bumbu ala Kaki555 dan disajikan dengan telur dadar.', 'assets/Makanan/main-course/mee-goreng.png', 13000.00, 1, 0, 5, 1, '2026-10-30 14:31:00', '2026-11-11 09:35:31'),
 (33, 2, 1, 'Mie Nyemek Pedas', 'mie-nyemek-pedas', 'Mie pedas ala Kaki555 yang disajikan dengan campuran telur.', 'assets/Makanan/main-course/mee-nyedas-kami.png', 14000.00, 1, 0, 6, 1, '2026-10-30 14:31:00', '2026-10-30 14:31:00'),
-(34, 2, 3, 'Telur', 'telur', NULL, 'assets/Makanan/ekstra/telur.jpg', 3000.00, 1, 0, 7, 1, '2026-10-30 14:31:00', '2026-11-11 17:49:25'),
-(35, 2, 3, 'Nasi', 'nasi', NULL, 'assets/Makanan/ekstra/nasi.jpg', 4000.00, 1, 0, 8, 1, '2026-10-30 14:31:00', '2026-11-11 17:49:25'),
+(34, 2, 3, 'Telur', 'telur', NULL, 'assets/Makanan/ekstra/telur.jpeg', 3000.00, 1, 0, 7, 1, '2026-10-30 14:31:00', '2026-12-16 07:29:12'),
+(35, 2, 3, 'Nasi', 'nasi', NULL, 'assets/Makanan/ekstra/nasi.jpeg', 4000.00, 1, 0, 8, 1, '2026-10-30 14:31:00', '2026-12-16 07:29:12'),
 (36, 2, 5, 'Milo Malaysia Ashoy', 'milo-malaysia-ashoy', 'Milo Malaysia dengan sentuhan ala Kaki555.', 'assets/Minuman/signature/milo-malaysia-ashoy.png', 15000.00, 1, 0, 9, 1, '2026-10-30 14:31:00', '2026-10-30 14:31:00'),
 (37, 2, 6, 'Matcha Latte', 'matcha-latte', 'Teh hijau dengan racikan susu.', 'assets/Minuman/tea-based/matcha-latte.png', 15000.00, 1, 0, 10, 1, '2026-10-30 14:31:00', '2026-11-11 09:35:31'),
 (38, 2, 6, 'Teh Tarik', 'teh-tarik', 'Teh hitam dengan campuran susu.', 'assets/Minuman/tea-based/teh-tarik.jpg', 15000.00, 1, 0, 11, 1, '2026-10-30 14:31:00', '2026-11-11 09:24:00'),
@@ -213,7 +213,7 @@ INSERT INTO `branch_menu_items` (`id`, `branch_id`, `category_id`, `name`, `slug
 (49, 2, 6, 'Es Teh Manis (Medium)', 'es-teh-manis-medium', 'Es teh manis ukuran Medium.', 'assets/Minuman/tea-based/teh-manis-kami.jpg', 6000.00, 1, 0, 22, 1, '2026-10-30 14:31:00', '2026-10-30 14:31:00'),
 (50, 2, 6, 'Es Teh Manis (Large)', 'es-teh-manis-large', 'Es teh manis ukuran Large.', 'assets/Minuman/tea-based/teh-manis-kami.jpg', 10000.00, 1, 0, 23, 1, '2026-10-30 14:31:00', '2026-10-30 14:31:00'),
 (51, 2, 5, 'Air Mineral', 'air-mineral', NULL, 'assets/Minuman/signature/air-mineral.jpg', 5000.00, 1, 0, 24, 1, '2026-10-30 14:31:00', '2026-11-11 09:24:00'),
-(52, 1, 1, 'Thai Basil Chicken', 'thai-basil-chicken', 'Ayam cincang dengan bumbu khas Thailand dan kemangi, disajikan dengan nasi dan telur.', 'assets/Makanan/main-course/thai-basil-chicken.jpg', 22000.00, 1, 0, 0, 1, '2026-11-06 17:30:19', '2026-11-06 17:30:19'),
+(52, 1, 1, 'Thai Basil Chicken', 'thai-basil-chicken', 'Ayam cincang dengan bumbu khas Thailand dan kemangi, disajikan dengan nasi dan telur.', 'assets/Makanan/main-course/thai-basil-chicken.jpg', 22000.00, 1, 1, 0, 1, '2026-11-06 17:30:19', '2026-12-15 04:05:43'),
 (53, 1, 1, 'Nasi Usus Krispy', 'nasi-usus-krispy', 'Nasi usus dengan bumbu ala Kaki555, disajikan dengan telur.', 'assets/Makanan/main-course/nasi-usus-krispy.png', 18000.00, 1, 0, 0, 1, '2026-11-06 17:30:19', '2026-11-06 17:30:19'),
 (54, 1, 1, 'Tenshinhan', 'tenshinhan', 'Telur dadar crabstick dengan saus tare, disajikan bersama nasi.', 'assets/Makanan/main-course/tenshinhan.jpg', 15000.00, 1, 0, 0, 1, '2026-11-06 17:30:19', '2026-11-06 17:30:19'),
 (55, 1, 1, 'Mee Goreng Kami', 'mee-goreng-kami', 'Mie goreng dengan bumbu khas Kaki555 dan telur.', 'assets/Makanan/main-course/mee-goreng.png', 14000.00, 1, 0, 0, 1, '2026-11-06 17:30:19', '2026-11-11 09:35:31'),
@@ -225,8 +225,8 @@ INSERT INTO `branch_menu_items` (`id`, `branch_id`, `category_id`, `name`, `slug
 (61, 1, 2, 'Mix Platter', 'mix-platter', 'Perpaduan kentang, bontosan, dan kekian.', 'assets/Makanan/snack/mix-platter.png', 25000.00, 1, 0, 0, 1, '2026-11-06 17:30:19', '2026-11-06 17:30:19'),
 (62, 1, 4, 'Es Krim Loti', 'es-krim-loti', 'Es krim dengan roti khas Melayu ala Kaki555.', 'assets/Makanan/makanan-penutup/es-krim-loti.jpg', 15000.00, 1, 0, 0, 1, '2026-11-06 17:30:19', '2026-11-06 17:30:19'),
 (63, 1, 4, 'Cookies', 'cookies', 'Kue kering chocochips rasa coklat, greentea, atau red velvet.', 'assets/Makanan/makanan-penutup/cookies.png', 10000.00, 1, 0, 0, 1, '2026-11-06 17:30:19', '2026-11-11 09:35:31'),
-(64, 1, 3, 'Nasi Putih', 'nasi-putih', 'Tambahan nasi putih.', 'assets/Makanan/ekstra/nasi.jpg', 5000.00, 1, 0, 0, 1, '2026-11-06 17:30:19', '2026-11-11 17:49:25'),
-(65, 1, 3, 'Telur', 'telur', 'Tambahan telur.', 'assets/Makanan/ekstra/telur.jpg', 5000.00, 1, 0, 0, 1, '2026-11-06 17:30:19', '2026-11-11 17:49:25');
+(64, 1, 3, 'Nasi Putih', 'nasi-putih', 'Tambahan nasi putih.', 'assets/Makanan/ekstra/nasi.jpeg', 5000.00, 1, 0, 0, 1, '2026-11-06 17:30:19', '2026-12-16 07:29:12'),
+(65, 1, 3, 'Telur', 'telur', 'Tambahan telur.', 'assets/Makanan/ekstra/telur.jpeg', 5000.00, 1, 0, 0, 1, '2026-11-06 17:30:19', '2026-12-16 07:29:12');
 
 -- --------------------------------------------------------
 
@@ -351,8 +351,8 @@ INSERT INTO `media_assets` (`id`, `title`, `section`, `subcategory`, `category_i
 (54, 'Tahu Tempe Kriuk + Telur Orak Arik Cabe Garam', 'Makanan', 'snack', 2, 'tahu-tempe-kriuk-telur-orak-arik-cabe-garam.jpg', 'assets/Makanan/snack/tahu-tempe-kriuk-telur-orak-arik-cabe-garam.jpg', 'image', '2026-11-11 17:01:13', '2026-11-11 17:01:13'),
 (55, 'Kekian', 'Makanan', 'snack', 2, 'kekian.jpg', 'assets/Makanan/snack/kekian.jpg', 'image', '2026-11-11 17:01:13', '2026-11-11 17:01:13'),
 (56, 'Bontosan', 'Makanan', 'snack', 2, 'bontosan.jpg', 'assets/Makanan/snack/bontosan.jpg', 'image', '2026-11-11 17:01:13', '2026-11-11 17:01:13'),
-(73, 'Nasi', 'Makanan', 'ekstra', NULL, 'nasi.jpg', 'assets/Makanan/ekstra/nasi.jpg', 'image', '2026-11-11 17:49:25', '2026-11-11 17:49:25'),
-(74, 'Telur', 'Makanan', 'ekstra', NULL, 'telur.jpg', 'assets/Makanan/ekstra/telur.jpg', 'image', '2026-11-11 17:49:25', '2026-11-11 17:49:25'),
+(73, 'Nasi', 'Makanan', 'ekstra', NULL, 'nasi.jpeg', 'assets/Makanan/ekstra/nasi.jpeg', 'image', '2026-11-11 17:49:25', '2026-12-16 07:29:12'),
+(74, 'Telur', 'Makanan', 'ekstra', NULL, 'telur.jpeg', 'assets/Makanan/ekstra/telur.jpeg', 'image', '2026-11-11 17:49:25', '2026-12-16 07:29:12'),
 (75, 'Birawa', 'Menu Seasonal', 'menu-seasonal', NULL, 'birawa.jpg', 'assets/menu-seasonal/birawa.jpg', 'image', '2026-11-11 17:49:25', '2026-11-11 17:49:25'),
 (77, 'A Letter to Myself', 'Event Mendatang', NULL, NULL, 'a-letter-to-myself.jpg', 'assets/poster-event-mendatang/a-letter-to-myself.jpg', 'image', '2026-11-11 17:49:41', '2026-11-11 17:49:41'),
 (78, 'Open Mic Meski Pun Hujan', 'Event Mendatang', NULL, NULL, 'open-mic-meski-pun-hujan.jpg', 'assets/poster-event-mendatang/open-mic-meski-pun-hujan.jpg', 'image', '2026-11-11 17:49:41', '2026-11-11 17:49:41'),
@@ -409,6 +409,7 @@ CREATE TABLE `menu_categories` (
   `id` bigint(20) UNSIGNED NOT NULL,
   `name` varchar(150) NOT NULL,
   `slug` varchar(150) NOT NULL,
+  `group_type` enum('makanan','minuman') NOT NULL DEFAULT 'makanan',
   `description` text DEFAULT NULL,
   `sort_order` int(11) NOT NULL DEFAULT 0,
   `is_active` tinyint(1) NOT NULL DEFAULT 1,
@@ -420,18 +421,33 @@ CREATE TABLE `menu_categories` (
 -- Dumping data untuk tabel `menu_categories`
 --
 
-INSERT INTO `menu_categories` (`id`, `name`, `slug`, `description`, `sort_order`, `is_active`, `created_at`, `updated_at`) VALUES
-(1, 'Makanan Utama', 'main-course', NULL, 1, 1, '2026-10-30 14:24:45', '2026-10-30 14:24:45'),
-(2, 'Makanan Ringan', 'snack', NULL, 2, 1, '2026-10-30 14:24:45', '2026-10-30 14:24:45'),
-(3, 'Ekstra', 'ekstra', NULL, 3, 1, '2026-10-30 14:24:45', '2026-10-30 14:24:45'),
-(4, 'Makanan Penutup', 'makanan-penutup', NULL, 4, 1, '2026-10-30 14:24:45', '2026-10-30 14:24:45'),
-(5, 'Signature', 'signature', NULL, 5, 1, '2026-10-30 14:24:45', '2026-10-30 14:24:45'),
-(6, 'Tea Based', 'tea-based', NULL, 6, 1, '2026-10-30 14:24:45', '2026-10-30 14:24:45'),
-(7, 'Coffee Based', 'coffee-based', NULL, 7, 1, '2026-10-30 14:24:45', '2026-10-30 14:24:45'),
-(8, 'Milk Based', 'milk-based', NULL, 8, 1, '2026-10-30 14:24:45', '2026-10-30 14:24:45'),
-(9, 'Menu Seasonal', 'menu-seasonal', NULL, 9, 1, '2026-10-30 14:24:45', '2026-10-30 14:24:45'),
-(10, 'Combo Makassar', 'combo-makassar', NULL, 10, 1, '2026-10-30 14:24:45', '2026-10-30 14:24:45'),
-(11, 'Combo Penak', 'combo-penak', NULL, 11, 1, '2026-10-30 14:24:45', '2026-10-30 14:24:45');
+INSERT INTO `menu_categories` (`id`, `name`, `slug`, `group_type`, `description`, `sort_order`, `is_active`, `created_at`, `updated_at`) VALUES
+(1, 'Makanan Utama', 'main-course', 'makanan', NULL, 1, 1, '2026-10-30 14:24:45', '2026-10-30 14:24:45'),
+(2, 'Makanan Ringan', 'snack', 'makanan', NULL, 2, 1, '2026-10-30 14:24:45', '2026-10-30 14:24:45'),
+(3, 'Ekstra', 'ekstra', 'makanan', NULL, 3, 1, '2026-10-30 14:24:45', '2026-10-30 14:24:45'),
+(4, 'Makanan Penutup', 'makanan-penutup', 'makanan', NULL, 4, 1, '2026-10-30 14:24:45', '2026-10-30 14:24:45'),
+(5, 'Signature', 'signature', 'minuman', NULL, 5, 1, '2026-10-30 14:24:45', '2026-12-13 17:39:48'),
+(6, 'Tea Based', 'tea-based', 'minuman', NULL, 6, 1, '2026-10-30 14:24:45', '2026-12-13 17:39:48'),
+(7, 'Coffee Based', 'coffee-based', 'minuman', NULL, 7, 1, '2026-10-30 14:24:45', '2026-12-13 17:39:48'),
+(8, 'Milk Based', 'milk-based', 'minuman', NULL, 8, 1, '2026-10-30 14:24:45', '2026-12-13 17:39:48'),
+(9, 'Menu Seasonal', 'menu-seasonal', 'minuman', NULL, 9, 1, '2026-10-30 14:24:45', '2026-12-13 17:39:48'),
+(10, 'Combo Makassar', 'combo-makassar', 'makanan', NULL, 10, 1, '2026-10-30 14:24:45', '2026-10-30 14:24:45'),
+(11, 'Combo Penak', 'combo-penak', 'makanan', NULL, 11, 1, '2026-10-30 14:24:45', '2026-10-30 14:24:45');
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `password_reset_tokens`
+--
+
+CREATE TABLE `password_reset_tokens` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `user_id` bigint(20) UNSIGNED NOT NULL,
+  `token_hash` char(64) NOT NULL,
+  `expires_at` datetime NOT NULL,
+  `used_at` datetime DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -442,10 +458,22 @@ INSERT INTO `menu_categories` (`id`, `name`, `slug`, `description`, `sort_order`
 CREATE TABLE `users` (
   `id` bigint(20) UNSIGNED NOT NULL,
   `full_name` varchar(150) NOT NULL,
+  `username` varchar(80) NOT NULL,
   `email` varchar(190) NOT NULL,
   `password` varchar(255) NOT NULL,
-  `role` varchar(30) NOT NULL DEFAULT 'USER'
+  `role` varchar(30) NOT NULL DEFAULT 'USER',
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `is_primary_admin` tinyint(1) NOT NULL DEFAULT 0,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data untuk tabel `users`
+--
+
+INSERT INTO `users` (`id`, `full_name`, `username`, `email`, `password`, `role`, `is_active`, `is_primary_admin`, `created_at`, `updated_at`) VALUES
+(1, 'Admin Utama', 'admin', 'kammari@gmail.com', '$2a$10$2dG1uyT16LjrYNow21a6E.Puvjup8a8wyIHDUvBUnf0QBLUK1ApNe', 'ADMIN', 1, 1, '2026-12-13 18:06:07', '2026-12-13 20:43:09');
 
 --
 -- Indexes for dumped tables
@@ -496,11 +524,20 @@ ALTER TABLE `menu_categories`
   ADD UNIQUE KEY `slug` (`slug`);
 
 --
+-- Indeks untuk tabel `password_reset_tokens`
+--
+ALTER TABLE `password_reset_tokens`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uq_password_reset_token_hash` (`token_hash`),
+  ADD KEY `idx_password_reset_user` (`user_id`);
+
+--
 -- Indeks untuk tabel `users`
 --
 ALTER TABLE `users`
   ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `email` (`email`);
+  ADD UNIQUE KEY `email` (`email`),
+  ADD UNIQUE KEY `uq_users_username` (`username`);
 
 --
 -- AUTO_INCREMENT untuk tabel yang dibuang
@@ -516,19 +553,19 @@ ALTER TABLE `branches`
 -- AUTO_INCREMENT untuk tabel `branch_facilities`
 --
 ALTER TABLE `branch_facilities`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=51;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=57;
 
 --
 -- AUTO_INCREMENT untuk tabel `branch_menu_items`
 --
 ALTER TABLE `branch_menu_items`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=66;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=70;
 
 --
 -- AUTO_INCREMENT untuk tabel `events`
 --
 ALTER TABLE `events`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
 
 --
 -- AUTO_INCREMENT untuk tabel `media_assets`
@@ -540,13 +577,19 @@ ALTER TABLE `media_assets`
 -- AUTO_INCREMENT untuk tabel `menu_categories`
 --
 ALTER TABLE `menu_categories`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=25;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
+
+--
+-- AUTO_INCREMENT untuk tabel `password_reset_tokens`
+--
+ALTER TABLE `password_reset_tokens`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT untuk tabel `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- Ketidakleluasaan untuk tabel pelimpahan (Dumped Tables)
@@ -570,51 +613,14 @@ ALTER TABLE `branch_menu_items`
 --
 ALTER TABLE `events`
   ADD CONSTRAINT `fk_event_branch` FOREIGN KEY (`branch_id`) REFERENCES `branches` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Ketidakleluasaan untuk tabel `password_reset_tokens`
+--
+ALTER TABLE `password_reset_tokens`
+  ADD CONSTRAINT `fk_password_reset_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
-
-
--- 1. Membuat tabel users
-CREATE TABLE IF NOT EXISTS `users` (
-    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-    `full_name` VARCHAR(255) NOT NULL,
-    `username` VARCHAR(50) NOT NULL,
-    `email` VARCHAR(190) NOT NULL,
-    `password` VARCHAR(255) NOT NULL,
-    `role` VARCHAR(20) NOT NULL DEFAULT 'USER',
-
-    PRIMARY KEY (`id`),
-    UNIQUE KEY `uq_users_username` (`username`),
-    UNIQUE KEY `uq_users_email` (`email`)
-);
-
--- 2. Menambahkan akun Owner
-INSERT INTO `users` (
-    `id`,
-    `full_name`,
-    `username`,
-    `email`,
-    `password`,
-    `role`
-)
-VALUES (
-    3,
-    'Kammari Management',
-    'admin',
-    'admin@kammari',
-    '$2y$10$dWbSZ975JfWB4F6XWa/9pO.MPxIEyK5tPVbOSxIe9mT4PFLq57Vk2',
-    'OWNER'
-);
-
--- 3. Memastikan akun Owner berhasil ditambahkan
-SELECT
-    `id`,
-    `full_name`,
-    `username`,
-    `email`,
-    `role`
-FROM `users`
-WHERE `username` = 'admin';

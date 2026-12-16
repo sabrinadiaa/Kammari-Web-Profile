@@ -75,22 +75,23 @@ class PublicController extends Controller
 
     public function events(Request $request)
     {
-        $branch = $request->query('branch', '');
+        $branch = trim((string) $request->query('branch', ''));
 
         $sql = "
             SELECT e.id, e.title, e.slug, e.description,
-                   e.start_at, e.end_at, e.poster, NULL AS video,
+                   e.start_at, e.end_at, e.poster, e.video, e.schedule_text,
                    e.registration_url, e.status,
-                   b.name AS branch_name, b.slug AS branch_slug
+                   COALESCE(b.name, 'Kammari Cafe') AS branch_name,
+                   b.slug AS branch_slug
             FROM events e
-            JOIN branches b ON b.id = e.branch_id
-            WHERE b.is_active = 1
+            LEFT JOIN branches b ON b.id = e.branch_id
+            WHERE (e.branch_id IS NULL OR b.is_active = 1)
               AND e.status IN ('upcoming', 'ongoing', 'completed')
         ";
 
         $events = $branch === ''
-            ? DB::select($sql . " ORDER BY e.start_at DESC")
-            : DB::select($sql . " AND b.slug = ? ORDER BY e.start_at DESC", [$branch]);
+            ? DB::select($sql . " ORDER BY e.start_at DESC, e.id DESC")
+            : DB::select($sql . " AND (e.branch_id IS NULL OR b.slug = ?) ORDER BY e.start_at DESC, e.id DESC", [$branch]);
 
         return response()->json(['events' => $events]);
     }

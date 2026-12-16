@@ -628,28 +628,31 @@
     if (document.body.dataset.page !== "home") return;
     if (document.querySelector(".next-event-popup")) return;
 
-    const popupKey = "kammari_event_popup_last_shown";
-    const fiveHours = 5 * 60 * 60 * 1000;
+    const upcomingEvents = EVENTS.filter(event =>
+      event.statusCode === "upcoming" && !isFinished(event)
+    );
 
-    let lastShown = 0;
-    try {
-      lastShown = Number(localStorage.getItem(popupKey) || 0);
-    } catch {
-      // Popup tetap dapat berjalan jika localStorage diblokir.
-    }
-
-    if (lastShown && Date.now() - lastShown < fiveHours) return;
-
-    const nextEvent = EVENTS
+    const datedUpcoming = upcomingEvents
       .filter(event =>
-        !isFinished(event) &&
-        !event.comingSoon &&
         /^\d{4}-\d{2}-\d{2}$/.test(event.dateISO || "") &&
         event.dateISO >= todayJakarta()
       )
-      .sort((a, b) => a.dateISO.localeCompare(b.dateISO))[0];
+      .sort((a, b) => a.dateISO.localeCompare(b.dateISO));
+
+    const nextEvent = datedUpcoming[0] || upcomingEvents[0];
 
     if (!nextEvent) return;
+
+    const sessionPopupKey = "kammari_upcoming_popup_shown";
+
+    try {
+      localStorage.removeItem("kammari_event_popup_last_shown");
+      if (sessionStorage.getItem(sessionPopupKey) === nextEvent.id) {
+        return;
+      }
+    } catch {
+      // Popup tetap dapat berjalan jika sessionStorage diblokir.
+    }
 
     const dialog = document.createElement("dialog");
     dialog.className = "next-event-popup";
@@ -660,7 +663,7 @@
           <img alt="">
         </div>
         <div class="next-event-popup__content">
-          <span class="next-event-popup__label">EVENT TERDEKAT</span>
+          <span class="next-event-popup__label">EVENT MENDATANG</span>
           <h2></h2>
           <p class="next-event-popup__meta"></p>
           <p class="next-event-popup__desc"></p>
@@ -689,7 +692,8 @@
       image.remove();
     }
 
-    $(".next-event-popup__detail", dialog).addEventListener("click", () => {
+    $(".next-event-popup__detail", dialog).addEventListener("click", event => {
+      event.stopPropagation();
       dialog.close();
 
       $("#event")?.scrollIntoView({
@@ -704,7 +708,8 @@
     });
 
     dialog.addEventListener("click", event => {
-      if (event.target === dialog) dialog.close();
+      if (event.target.closest(".next-event-popup__detail")) return;
+      dialog.close();
     });
 
     dialog.addEventListener("close", () => dialog.remove());
@@ -716,7 +721,7 @@
     }
 
     try {
-      localStorage.setItem(popupKey, String(Date.now()));
+      sessionStorage.setItem(sessionPopupKey, nextEvent.id);
     } catch {
       // Tidak mengganggu tampilan jika penyimpanan browser diblokir.
     }

@@ -87,14 +87,6 @@
           <span>Manajemen Akun</span>
         </a>
 
-        <a class="nav-link" href="/admin/profile.html">
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <circle cx="12" cy="8" r="4"></circle>
-            <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path>
-          </svg>
-          <span>Profil Admin</span>
-        </a>
-
       </nav>
     </div>
 
@@ -141,7 +133,7 @@
       </section>
 
       <!-- TOOLBAR -->
-      <section class="event-toolbar">
+      <section class="facility-toolbar">
 
         <div class="field-group grow">
           <label for="eventSearch">Cari Event</label>
@@ -156,7 +148,7 @@
         <button
           aria-controls="eventFormSection"
           aria-expanded="false"
-          class="primary-button ku-btn-add"
+          class="primary-button"
           id="addEventButton"
           type="button"
         >
@@ -204,11 +196,9 @@
           <div class="field-group">
             <label for="eventStatus">Status</label>
             <select id="eventStatus" required>
+              <option value="upcoming" selected>Upcoming</option>
               <option value="draft">Draft</option>
-              <option value="upcoming">Upcoming</option>
-              <option value="ongoing">Ongoing</option>
               <option value="completed">Completed</option>
-              <option value="cancelled">Cancelled</option>
             </select>
           </div>
 
