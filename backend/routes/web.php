@@ -21,6 +21,16 @@ Route::prefix('api')->group(function () {
     Route::get('/menu', [PublicController::class, 'menu']);
     Route::get('/facilities', [PublicController::class, 'facilities']);
     Route::get('/events', [PublicController::class, 'events']);
+    Route::get('/audio/{file}', function (string $file) {
+        $path = public_path('assets/audio/' . basename($file));
+        if (!is_file($path)) {
+            abort(404);
+        }
+        return response()->file($path, [
+            'Content-Type' => 'audio/mpeg',
+            'Cache-Control' => 'public, max-age=86400',
+        ]);
+    })->where('file', '[A-Za-z0-9._-]+');
 
     // Autentikasi, CSRF, & Pemulihan Password
     Route::get('/auth/csrf', [AuthController::class, 'csrf']);

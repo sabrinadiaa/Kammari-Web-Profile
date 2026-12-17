@@ -39,7 +39,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const requiredElements = [
     searchInput,
     tableBody,
-    eventCount,
     statusMessage,
     addButton,
     formSection,
@@ -55,7 +54,6 @@ document.addEventListener("DOMContentLoaded", () => {
     endInput,
     descriptionInput,
     posterInput,
-    registrationInput,
     posterPreview
   ];
 
@@ -440,7 +438,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     tableBody.replaceChildren();
 
-    eventCount.textContent = "Memuat event...";
+    if (eventCount) eventCount.textContent = "Memuat event...";
 
     setStatus("");
 
@@ -473,7 +471,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       events = [];
 
-      eventCount.textContent = "Gagal memuat event";
+      if (eventCount) eventCount.textContent = "Gagal memuat event";
 
       setStatus(error.message, true);
 
@@ -674,8 +672,10 @@ document.addEventListener("DOMContentLoaded", () => {
       );
     }
 
-    eventCount.textContent =
-      `${filtered.length} dari ${events.length} event`;
+    if (eventCount) {
+      eventCount.textContent =
+        `${filtered.length} dari ${events.length} event`;
+    }
   }
 
   // =========================================
@@ -785,8 +785,10 @@ document.addEventListener("DOMContentLoaded", () => {
     descriptionInput.value =
       detail.description || "";
 
-    registrationInput.value =
-      detail.registrationUrl || "";
+    if (registrationInput) {
+      registrationInput.value =
+        detail.registrationUrl || "";
+    }
 
     originalPoster = detail.poster || null;
 
@@ -901,7 +903,7 @@ document.addEventListener("DOMContentLoaded", () => {
       video: originalVideo,
 
       registrationUrl:
-        registrationInput.value.trim() || null,
+        registrationInput ? (registrationInput.value.trim() || null) : null,
 
       status: statusInput.value
     };

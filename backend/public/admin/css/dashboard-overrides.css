@@ -237,3 +237,18 @@ html, body, button, input, select, textarea {
     transition: none;
   }
 }
+
+.dashboard-content .welcome-content h1 em {
+  font-style: normal;
+}
+
+.dashboard-content .welcome-brand-logo {
+  display: inline-block;
+  width: 3.35em;
+  height: 0.72em;
+  margin-left: 0.08em;
+  vertical-align: -0.04em;
+  background-color: currentColor;
+  -webkit-mask: var(--logo-mask) left center / contain no-repeat;
+  mask: var(--logo-mask) left center / contain no-repeat;
+}

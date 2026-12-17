@@ -36,7 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const filtered = accounts.filter(a =>
       `${a.fullName} ${a.username} ${a.email}`.toLowerCase().includes(q)
     );
-    $("accountCount").textContent = `${filtered.length} dari ${accounts.length} akun`;
+    if ($("accountCount")) $("accountCount").textContent = `${filtered.length} dari ${accounts.length} akun`;
     if (!filtered.length) {
       body.innerHTML = '<tr><td colspan="6" class="empty-state">Akun tidak ditemukan.</td></tr>';
       return;

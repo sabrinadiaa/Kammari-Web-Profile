@@ -31,7 +31,6 @@ document.addEventListener("DOMContentLoaded", () => {
     cancelButton,
     saveButton,
     $("categorySearch"),
-    $("categoryCount"),
     $("categoryModalTitle"),
     $("categoryName")
   ];
@@ -231,7 +230,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </tr>
       `;
 
-      $("categoryCount").textContent = "0 kategori";
+      if ($("categoryCount")) $("categoryCount").textContent = "0 kategori";
 
       return false;
     }
@@ -250,8 +249,10 @@ document.addEventListener("DOMContentLoaded", () => {
       return !keyword || name.includes(keyword);
     });
 
-    $("categoryCount").textContent =
-      `${filtered.length} dari ${rows.length} kategori`;
+    if ($("categoryCount")) {
+      $("categoryCount").textContent =
+        `${filtered.length} dari ${rows.length} kategori`;
+    }
 
     if (!filtered.length) {
       body.innerHTML = `

@@ -293,12 +293,12 @@ if (pickerOut) {
 
 // Daftar lagu (alamat relatif terhadap file HTML)
 const MUSIC_TRACKS = [
-  "assets/audio/lagu-1.mp3",
-  "assets/audio/lagu-2.mp3",
-  "assets/audio/lagu-3.mp3",
-  "assets/audio/lagu-4.mp3",
-  "assets/audio/lagu-5.mp3",
-  "assets/audio/lagu-6.mp3"
+  "/api/audio/lagu-1.mp3",
+  "/api/audio/lagu-2.mp3",
+  "/api/audio/lagu-3.mp3",
+  "/api/audio/lagu-4.mp3",
+  "/api/audio/lagu-5.mp3",
+  "/api/audio/lagu-6.mp3"
 ];
 const MUSIC_VOLUME = 0.3;      // 0 (sunyi) sampai 1 (penuh)
 const MUSIC_AUTOSTART = true;  // coba putar otomatis saat pertama kali membuka website
@@ -361,25 +361,46 @@ if (saved && Array.isArray(saved.order) && saved.order.length === MUSIC_TRACKS.l
   }
 }
 
-let trackIndex = saved && saved.i < playlist.length ? saved.i : 0;
+let trackIndex = saved && Number.isInteger(saved.i) && saved.i >= 0 && saved.i < playlist.length ? saved.i : 0;
 let failedInARow = 0;
 let leaving = false; // true saat halaman sedang ditinggalkan
+let resumeTarget = saved && saved.t > 0
+  ? saved.t + (saved.playing ? Math.min(Math.max((Date.now() - saved.at) / 1000, 0), 5) : 0)
+  : 0;
+let resumeApplied = resumeTarget <= 0;
 
 const bgMusic = new Audio(playlist[trackIndex]);
 bgMusic.volume = MUSIC_VOLUME;
 bgMusic.preload = "auto";
 bgMusic.loop = playlist.length === 1;
 
-// Lanjutkan dari detik terakhir halaman sebelumnya
-if (saved && saved.t > 0) {
-  const gap = Math.min((Date.now() - saved.at) / 1000, 5); // waktu yang terpakai saat pindah halaman
-  const resumeAt = saved.t + (saved.playing ? gap : 0);
-  bgMusic.addEventListener("loadedmetadata", () => {
-    try { bgMusic.currentTime = resumeAt; } catch (e) { }
-  }, { once: true });
+// Lanjutkan dari detik terakhir halaman sebelumnya tanpa menimpa posisi dengan 0
+function applyResumeTime() {
+  if (resumeApplied || resumeTarget <= 0) return;
+  if (bgMusic.readyState < 1) return;
+  if (Number.isFinite(bgMusic.duration) && resumeTarget >= bgMusic.duration) {
+    resumeApplied = true;
+    resumeTarget = 0;
+    playNextTrack();
+    return;
+  }
+  try {
+    bgMusic.currentTime = resumeTarget;
+    resumeApplied = true;
+  } catch (e) { }
+}
+
+if (!resumeApplied) {
+  if (bgMusic.readyState >= 1) {
+    applyResumeTime();
+  } else {
+    bgMusic.addEventListener("loadedmetadata", applyResumeTime, { once: true });
+  }
+  bgMusic.addEventListener("canplay", applyResumeTime, { once: true });
 }
 
 function saveState() {
+  if (!resumeApplied) return;
   if (leaving && bgMusic.ended) return;
   writeState({
     order: playlist,
@@ -392,6 +413,8 @@ function saveState() {
 
 /* ---------- Pemutaran ---------- */
 function playNextTrack() {
+  resumeApplied = true;
+  resumeTarget = 0;
   trackIndex = (trackIndex + 1) % playlist.length;
   bgMusic.src = playlist[trackIndex];
   bgMusic.play().catch(() => { });
@@ -404,7 +427,10 @@ bgMusic.addEventListener("error", () => {
   failedInARow++;
   if (failedInARow < playlist.length) playNextTrack();
 });
-bgMusic.addEventListener("playing", () => { failedInARow = 0; });
+bgMusic.addEventListener("playing", () => {
+  failedInARow = 0;
+  applyResumeTime();
+});
 
 // Tampilan tombol (ikon berdenyut saat musik jalan)
 function updateMusicStatus(playing) {
@@ -421,7 +447,25 @@ bgMusic.addEventListener("pause", () => {
 
 // Simpan posisi terus-menerus supaya halaman berikutnya bisa melanjutkan
 bgMusic.addEventListener("timeupdate", saveState);
-window.addEventListener("pagehide", () => { saveState(); leaving = true; });
+
+function handlePageLeave() {
+  if (leaving) return;
+  saveState();
+  leaving = true;
+}
+
+document.addEventListener("click", (e) => {
+  const link = e.target.closest("a[href]");
+  if (!link) return;
+  const href = link.getAttribute("href") || "";
+  if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:") || link.target === "_blank") {
+    return;
+  }
+  handlePageLeave();
+}, true);
+
+window.addEventListener("beforeunload", handlePageLeave);
+window.addEventListener("pagehide", handlePageLeave);
 
 // Klik tombol: putar atau jeda
 musicToggle.addEventListener("click", () => {

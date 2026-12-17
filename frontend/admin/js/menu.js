@@ -140,8 +140,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // STATUS
   // =========================================
 
-  function setStatus(message) {
+  function setStatus(message, isError = false) {
     statusText.textContent = message;
+    statusText.style.color = isError ? "#A33C32" : "";
   }
 
   function setFormStatus(message, isError = false) {
@@ -317,7 +318,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     menuItems = [];
     tableBody.replaceChildren();
-    menuCount.textContent = "Memuat menu...";
+    if (menuCount) menuCount.textContent = "Memuat menu...";
     setStatus("");
 
     try {
@@ -347,7 +348,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch (error) {
       if (version !== loadVersion) return;
 
-      menuCount.textContent = "Gagal memuat menu";
+      if (menuCount) menuCount.textContent = "Gagal memuat menu";
       setStatus(error.message);
       console.error(error);
     }
@@ -409,9 +410,10 @@ document.addEventListener("DOMContentLoaded", () => {
     priceField.type = "number";
     priceField.className = "price-input";
     priceField.min = "0";
-    priceField.max = "99999999.99";
-    priceField.step = "0.01";
-    priceField.value = item.price;
+    priceField.max = "99999999";
+    priceField.step = "1";
+    const parsedPrice = Number(item.price);
+    priceField.value = Number.isFinite(parsedPrice) ? String(Math.round(parsedPrice)) : "";
     priceField.setAttribute("aria-label", `Harga ${item.name}`);
     priceCell.appendChild(priceField);
 
@@ -422,6 +424,7 @@ document.addEventListener("DOMContentLoaded", () => {
     actionCell.className = "menu-row-actions";
 
     const savePriceButton = makeButton("Simpan", "save-button");
+    const originalSaveHtml = savePriceButton.innerHTML;
     const editButton = makeButton("Edit", "secondary-button");
     const deleteButton = makeButton("Hapus", "delete-button");
 
@@ -433,10 +436,18 @@ document.addEventListener("DOMContentLoaded", () => {
       try {
         price = parsePrice(priceField);
       } catch (error) {
-        setStatus(error.message);
+        setStatus(error.message, true);
         priceField.focus();
         return;
       }
+
+      const currentPrice = Number(item.price);
+      if (Number.isFinite(currentPrice) && price === currentPrice) {
+        setStatus("Tidak bisa disimpan karena tidak ada perubahan apa pun.", true);
+        priceField.focus();
+        return;
+      }
+
       savePriceButton.disabled = true;
       savePriceButton.textContent = "Menyimpan...";
       try {
@@ -449,14 +460,14 @@ document.addEventListener("DOMContentLoaded", () => {
             body: JSON.stringify({ price })
           }
         );
-        if (!response.ok) throw new Error(getErrorMessage(response, "Simpan harga"));
+        if (!response.ok) throw new Error(await getErrorMessage(response, "Simpan harga"));
         item.price = price;
         setStatus(`Harga ${item.name} berhasil diperbarui.`);
       } catch (error) {
-        setStatus(error.message);
+        setStatus(error.message, true);
       } finally {
         savePriceButton.disabled = false;
-        savePriceButton.textContent = "Simpan";
+        savePriceButton.innerHTML = originalSaveHtml;
       }
     });
 
@@ -536,8 +547,10 @@ document.addEventListener("DOMContentLoaded", () => {
       );
     }
 
-    menuCount.textContent =
-      `${filtered.length} dari ${menuItems.length} menu`;
+    if (menuCount) {
+      menuCount.textContent =
+        `${filtered.length} dari ${menuItems.length} menu`;
+    }
   }
 
   // =========================================
@@ -697,7 +710,10 @@ document.addEventListener("DOMContentLoaded", () => {
     submitButton.textContent = "Simpan Perubahan";
 
     nameInput.value = detail.name ?? "";
-    priceInput.value = detail.price ?? "";
+    const parsedDetailPrice = Number(detail.price);
+    priceInput.value = detail.price !== null && detail.price !== undefined && Number.isFinite(parsedDetailPrice)
+      ? String(Math.round(parsedDetailPrice))
+      : "";
     descriptionInput.value = detail.description ?? "";
 
     newBranchSelect.value = branch;

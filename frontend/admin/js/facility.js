@@ -250,7 +250,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const version = ++loadVersion;
 
     tableBody.replaceChildren();
-    countText.textContent = "Memuat fasilitas...";
+    if (countText) countText.textContent = "Memuat fasilitas...";
     setStatus("");
 
     try {
@@ -284,7 +284,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (version !== loadVersion) return;
 
       facilities = [];
-      countText.textContent = "Gagal memuat fasilitas";
+      if (countText) countText.textContent = "Gagal memuat fasilitas";
       setStatus(error.message, true);
 
       console.error(error);
@@ -441,8 +441,10 @@ document.addEventListener("DOMContentLoaded", () => {
       );
     }
 
-    countText.textContent =
-      `${filtered.length} dari ${facilities.length} fasilitas`;
+    if (countText) {
+      countText.textContent =
+        `${filtered.length} dari ${facilities.length} fasilitas`;
+    }
   }
 
   // =====================================

@@ -347,7 +347,7 @@
       if (data.video) {
         video.src = data.video;
         video.load();
-        video.play().catch(() => {});
+        video.play().catch(() => { });
       } else {
         video.removeAttribute("src");
         video.load();
@@ -674,7 +674,7 @@
           </div>
         </div>
       </div>
-      <p class="next-event-popup__hint">Klik dimana saja untuk menutup pop up</p>
+      <p class="next-event-popup__hint">Ketuk di mana saja untuk melanjutkan</p>
     `;
 
     $("h2", dialog).textContent = nextEvent.title;
