@@ -76,6 +76,12 @@ document.addEventListener("DOMContentLoaded", () => {
       });
       if (!verify.ok) throw new Error("Sesi Admin belum dapat diverifikasi.");
 
+      const admin = await verify.json().catch(() => null);
+      try {
+        const isPrimary = Boolean(admin && admin.role === "ADMIN" && admin.isPrimaryAdmin === true);
+        sessionStorage.setItem("kammari_is_primary_admin", isPrimary ? "1" : "0");
+      } catch {}
+
       window.location.replace("/admin/dashboard.html");
     } catch (error) {
       showMessage(error.message || "Tidak dapat menghubungi server.");

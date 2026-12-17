@@ -1,163 +1,214 @@
 <!DOCTYPE html>
 
 <html lang="id">
+
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Manajemen Akun Admin | Kammari</title>
-<link href="../assets/faviconLogo.png?v=2" rel="icon" type="image/png"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
-<link href="/admin/css/admin.css" rel="stylesheet"/>
-<script defer="" src="/admin/js/accounts.js"></script>
-<script defer="" src="/admin/js/admin-shell.js"></script>
-<link href="/admin/css/admin-shell.css" rel="stylesheet"/></head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Manajemen Akun Admin | Kammari</title>
+    <link href="../assets/faviconLogo.png?v=2" rel="icon" type="image/png" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <link href="/admin/css/admin.css" rel="stylesheet" />
+    <script defer="" src="/admin/js/accounts.js"></script>
+    <script defer="" src="/admin/js/admin-shell.js"></script>
+    <link href="/admin/css/admin-shell.css" rel="stylesheet" />
+</head>
+
 <body data-admin-title="Manajemen Akun Admin">
-<div class="owner-layout">
-<!-- SIDEBAR — identik di semua halaman -->
-<aside aria-label="Navigasi Admin" class="sidebar" id="sidebar">
-<div class="sidebar-main">
-<a aria-label="Kammari Admin Portal" class="sidebar-brand" href="/admin/dashboard.html">
-<span aria-label="KAMMARI" class="brand-logo" role="img"></span>
-<span class="brand-subtitle">ADMIN PORTAL</span>
-</a>
-<p class="sidebar-label">MENU UTAMA</p>
-<nav aria-label="Menu Admin" class="sidebar-nav">
-<a class="nav-link" href="/admin/dashboard.html">
-<svg aria-hidden="true" viewbox="0 0 24 24"><rect height="8" rx="1" width="8" x="3" y="3"></rect><rect height="5" rx="1" width="8" x="13" y="3"></rect><rect height="11" rx="1" width="8" x="13" y="10"></rect><rect height="8" rx="1" width="8" x="3" y="13"></rect></svg>
-<span>Dashboard</span>
-</a>
-<a class="nav-link" href="/admin/menu.html">
-<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
-<span>Kelola Menu</span>
-</a>
-<a class="nav-link" data-primary-admin="" href="/admin/categories.html">
-<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 5h16M4 12h10M4 19h16"></path></svg>
-<span>Kelola Kategori</span>
-</a>
-<a class="nav-link" href="/admin/event.html">
-<svg aria-hidden="true" viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4M17 3v4M3 10h18"></path></svg>
-<span>Kelola Event</span>
-</a>
-<a class="nav-link" href="/admin/facility.html">
-<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 21V7l8-4 8 4v14"></path><path d="M9 21v-7h6v7"></path></svg>
-<span>Kelola Fasilitas</span>
-</a>
-<a aria-current="page" class="nav-link active" data-primary-admin="" href="/admin/accounts.html">
-<svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="9" cy="8" r="3"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"></path><path d="M16 11a3 3 0 1 0 0-6"></path><path d="M18 14c1.8.7 3 2.4 3 4.4V20"></path></svg>
-<span>Manajemen Akun</span>
-</a>
-</nav>
-</div>
-<div class="sidebar-bottom">
-<div class="sidebar-branch"><span class="branch-dot"></span><span id="sidebarBranchName">Gresik &amp; Surabaya</span></div>
-<a class="admin-website-link" href="/index.html" rel="noopener" target="_blank">
-<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"></path></svg>
-<span>Lihat Website</span>
-</a>
-<button class="logout-button" id="logoutButton" type="button">
-<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M10 17l5-5-5-5"></path><path d="M15 12H3"></path><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"></path></svg>
-<span>Keluar</span>
-</button>
-<small>© 2026 Kammari</small>
-</div>
-</aside>
-<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
-<div class="main-wrapper">
-<header class="topbar">
-<button aria-controls="sidebar" aria-expanded="false" aria-label="Buka navigasi" class="sidebar-toggle" id="sidebarToggle" type="button">
-<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
-</button>
-<span class="topbar-title">Manajemen Akun Admin</span>
-<span class="owner-indicator">Admin Utama</span>
-</header>
-<main class="admin-page">
-<section class="admin-page-header">
-<div>
-<p class="eyebrow">ACCESS MANAGEMENT</p>
-<h1>Manajemen Akun Admin</h1>
-<p>Buat dan kelola akses pengguna yang bertanggung jawab atas konten Kammari.</p>
-</div>
-<button class="primary-button" id="addAccountButton" type="button">＋ Tambah Admin</button>
-</section>
-<section class="admin-toolbar">
-<div class="field-group" style="grid-column:1 / -1">
-<label for="accountSearch">Cari akun</label>
-<input id="accountSearch" placeholder="Cari nama, username, atau email..." type="search"/>
-</div>
-</section>
-<section class="admin-panel">
-<div class="list-heading">
-<h3>Daftar Akun</h3>
-<span id="accountCount">Memuat akun...</span>
-</div>
-<p aria-live="polite" class="status-text" id="accountStatus" role="status"></p>
-<div class="admin-table-wrap">
-<table class="admin-table">
-<thead><tr><th>Nama Admin</th><th>Username</th><th>Email</th><th>Hak Akses</th><th>Status</th><th>Aksi</th></tr></thead>
-<tbody id="accountTableBody"><tr><td class="empty-state" colspan="6">Memuat akun...</td></tr></tbody>
-</table>
-</div>
-</section>
-</main>
-</div>
-</div>
-<div class="admin-modal-backdrop" hidden="" id="accountModal">
-<section aria-labelledby="accountModalTitle" aria-modal="true" class="admin-modal" role="dialog">
-<h2 id="accountModalTitle">Tambah Akun Admin</h2>
-<p class="modal-subtitle">Akun baru dapat digunakan untuk masuk ke Portal Admin.</p>
-<form class="admin-form" id="accountForm">
-<div class="admin-form-grid">
-<div class="field-group full">
-<label for="accountFullName">Nama lengkap</label>
-<input id="accountFullName" maxlength="150" required=""/>
-</div>
-<div class="field-group">
-<label for="accountUsername">Username</label>
-<input id="accountUsername" maxlength="40" pattern="[A-Za-z0-9._-]{3,40}" required=""/>
-</div>
-<div class="field-group">
-<label for="accountEmail">Email</label>
-<input id="accountEmail" maxlength="190" required="" type="email"/>
-</div>
-<div class="field-group full" id="accountPasswordField">
-<label for="accountPassword">Password awal</label>
-<input autocomplete="new-password" id="accountPassword" minlength="8" type="password"/>
-<small class="field-hint">Minimal 8 karakter.</small>
-<label for="accountPasswordConfirm">Konfirmasi password</label>
-<input autocomplete="new-password" id="accountPasswordConfirm" minlength="8" type="password"/>
-</div>
-<div class="field-group full">
-<label><input checked="" id="accountActive" type="checkbox"/> Akun aktif</label>
-</div>
-</div>
-<p class="status-text" id="accountFormMessage" role="status"></p>
-<div class="admin-modal-actions">
-<button class="secondary-button" id="cancelAccount" type="button">Batal</button>
-<button class="primary-button" id="saveAccount" type="submit">Simpan Akun</button>
-</div>
-</form>
-</section>
-</div>
-<div class="admin-modal-backdrop" hidden="" id="passwordModal">
-<section aria-labelledby="passwordModalTitle" aria-modal="true" class="admin-modal" role="dialog">
-<h2 id="passwordModalTitle">Reset Password Admin</h2>
-<p class="modal-subtitle">Password baru akan disimpan dalam bentuk hash.</p>
-<form class="admin-form" id="passwordForm">
-<div class="field-group">
-<label for="newAdminPassword">Password baru</label>
-<input autocomplete="new-password" id="newAdminPassword" minlength="8" required="" type="password"/>
-<label for="confirmAdminPassword">Konfirmasi password</label>
-<input autocomplete="new-password" id="confirmAdminPassword" minlength="8" required="" type="password"/>
-</div>
-<p class="status-text" id="passwordFormMessage" role="status"></p>
-<div class="admin-modal-actions">
-<button class="secondary-button" id="cancelPassword" type="button">Batal</button>
-<button class="primary-button" id="savePassword" type="submit">Perbarui Password</button>
-</div>
-</form>
-</section>
-</div>
+    <div class="owner-layout">
+        <!-- SIDEBAR — identik di semua halaman -->
+        <aside aria-label="Navigasi Admin" class="sidebar" id="sidebar">
+            <div class="sidebar-main">
+                <a aria-label="Kammari Admin Portal" class="sidebar-brand" href="/admin/dashboard.html">
+                    <span aria-label="KAMMARI" class="brand-logo" role="img"></span>
+                    <span class="brand-subtitle">ADMIN PORTAL</span>
+                </a>
+                <nav aria-label="Menu Admin" class="sidebar-nav">
+                <a class="nav-link" href="/admin/dashboard.html">
+                    <svg aria-hidden="true" viewbox="0 0 24 24">
+                        <rect height="8" rx="1" width="8" x="3" y="3"></rect>
+                        <rect height="5" rx="1" width="8" x="13" y="3"></rect>
+                        <rect height="11" rx="1" width="8" x="13" y="10"></rect>
+                        <rect height="8" rx="1" width="8" x="3" y="13"></rect>
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+                <a class="nav-link" href="/admin/menu.html">
+                    <svg aria-hidden="true" viewbox="0 0 24 24">
+                        <path d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                    <span>Kelola Menu</span>
+                </a>
+                <a class="nav-link" data-primary-admin="" hidden="" href="/admin/categories.html">
+                    <svg aria-hidden="true" viewbox="0 0 24 24">
+                        <path d="M4 5h16M4 12h10M4 19h16"></path>
+                    </svg>
+                    <span>Kelola Kategori</span>
+                </a>
+                <a class="nav-link" href="/admin/event.html">
+                    <svg aria-hidden="true" viewbox="0 0 24 24">
+                        <rect height="16" rx="2" width="18" x="3" y="5"></rect>
+                        <path d="M7 3v4M17 3v4M3 10h18"></path>
+                    </svg>
+                    <span>Kelola Event</span>
+                </a>
+                <a class="nav-link" href="/admin/facility.html">
+                    <svg aria-hidden="true" viewbox="0 0 24 24">
+                        <path d="M4 21V7l8-4 8 4v14"></path>
+                        <path d="M9 21v-7h6v7"></path>
+                    </svg>
+                    <span>Kelola Fasilitas</span>
+                </a>
+                <a aria-current="page" class="nav-link active" data-primary-admin="" hidden=""
+                    href="/admin/accounts.html">
+                    <svg aria-hidden="true" viewbox="0 0 24 24">
+                        <circle cx="9" cy="8" r="3"></circle>
+                        <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"></path>
+                        <path d="M16 11a3 3 0 1 0 0-6"></path>
+                        <path d="M18 14c1.8.7 3 2.4 3 4.4V20"></path>
+                    </svg>
+                    <span>Manajemen Akun</span>
+                </a>
+                </nav>
+            </div>
+            <div class="sidebar-bottom">
+                <div class="sidebar-branch"><span class="branch-dot"></span><span id="sidebarBranchName">Gresik &amp;
+                        Surabaya</span></div>
+                <a class="admin-website-link" href="/index.html" rel="noopener" target="_blank">
+                    <svg aria-hidden="true" viewbox="0 0 24 24">
+                        <path d="M14 4h6v6"></path>
+                        <path d="M20 4l-9 9"></path>
+                        <path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"></path>
+                    </svg>
+                    <span>Lihat Website</span>
+                </a>
+                <button class="logout-button" id="logoutButton" type="button">
+                    <svg aria-hidden="true" viewbox="0 0 24 24">
+                        <path d="M10 17l5-5-5-5"></path>
+                        <path d="M15 12H3"></path>
+                        <path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"></path>
+                    </svg>
+                    <span>Keluar</span>
+                </button>
+                <small>© 2026 Kammari</small>
+            </div>
+        </aside>
+        <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+        <div class="main-wrapper">
+            <header class="topbar">
+                <button aria-controls="sidebar" aria-expanded="false" aria-label="Buka navigasi" class="sidebar-toggle"
+                    id="sidebarToggle" type="button">
+                    <svg aria-hidden="true" viewbox="0 0 24 24">
+                        <path d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+                <span class="topbar-title">Manajemen Akun Admin</span>
+                <span class="owner-indicator">Admin Utama</span>
+            </header>
+            <main class="admin-page">
+                <section class="admin-page-header">
+                    <div>
+                        <h1>Manajemen Akun Admin</h1>
+                        <p>Buat dan kelola akses pengguna yang bertanggung jawab atas konten Kammari.</p>
+                    </div>
+                    <button class="primary-button" id="addAccountButton" type="button">＋ Tambah Admin</button>
+                </section>
+                <section class="admin-toolbar">
+                    <div class="field-group" style="grid-column:1 / -1">
+                        <label for="accountSearch">Cari akun</label>
+                        <input id="accountSearch" placeholder="Cari nama, username, atau email..." type="search" />
+                    </div>
+                </section>
+                <section class="admin-panel">
+                    <div class="list-heading">
+                        <h3>Daftar Akun</h3>
+                        <span id="accountCount">Memuat akun...</span>
+                    </div>
+                    <p aria-live="polite" class="status-text" id="accountStatus" role="status"></p>
+                    <div class="admin-table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Nama Admin</th>
+                                    <th>Username</th>
+                                    <th>Email</th>
+                                    <th>Hak Akses</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="accountTableBody">
+                                <tr>
+                                    <td class="empty-state" colspan="6">Memuat akun...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+    <div class="admin-modal-backdrop" hidden="" id="accountModal">
+        <section aria-labelledby="accountModalTitle" aria-modal="true" class="admin-modal" role="dialog">
+            <h2 id="accountModalTitle">Tambah Akun Admin</h2>
+            <p class="modal-subtitle">Akun baru dapat digunakan untuk masuk ke Portal Admin.</p>
+            <form class="admin-form" id="accountForm">
+                <div class="admin-form-grid">
+                    <div class="field-group full">
+                        <label for="accountFullName">Nama lengkap</label>
+                        <input id="accountFullName" maxlength="150" required="" />
+                    </div>
+                    <div class="field-group">
+                        <label for="accountUsername">Username</label>
+                        <input id="accountUsername" maxlength="40" pattern="[A-Za-z0-9._-]{3,40}" required="" />
+                    </div>
+                    <div class="field-group">
+                        <label for="accountEmail">Email</label>
+                        <input id="accountEmail" maxlength="190" required="" type="email" />
+                    </div>
+                    <div class="field-group full" id="accountPasswordField">
+                        <label for="accountPassword">Password awal</label>
+                        <input autocomplete="new-password" id="accountPassword" minlength="8" type="password" />
+                        <small class="field-hint">Minimal 8 karakter.</small>
+                        <label for="accountPasswordConfirm">Konfirmasi password</label>
+                        <input autocomplete="new-password" id="accountPasswordConfirm" minlength="8" type="password" />
+                    </div>
+                    <div class="field-group full">
+                        <label><input checked="" id="accountActive" type="checkbox" /> Akun aktif</label>
+                    </div>
+                </div>
+                <p class="status-text" id="accountFormMessage" role="status"></p>
+                <div class="admin-modal-actions">
+                    <button class="secondary-button" id="cancelAccount" type="button">Batal</button>
+                    <button class="primary-button" id="saveAccount" type="submit">Simpan Akun</button>
+                </div>
+            </form>
+        </section>
+    </div>
+    <div class="admin-modal-backdrop" hidden="" id="passwordModal">
+        <section aria-labelledby="passwordModalTitle" aria-modal="true" class="admin-modal" role="dialog">
+            <h2 id="passwordModalTitle">Reset Password Admin</h2>
+            <p class="modal-subtitle">Password baru akan disimpan dalam bentuk hash.</p>
+            <form class="admin-form" id="passwordForm">
+                <div class="field-group">
+                    <label for="newAdminPassword">Password baru</label>
+                    <input autocomplete="new-password" id="newAdminPassword" minlength="8" required=""
+                        type="password" />
+                    <label for="confirmAdminPassword">Konfirmasi password</label>
+                    <input autocomplete="new-password" id="confirmAdminPassword" minlength="8" required=""
+                        type="password" />
+                </div>
+                <p class="status-text" id="passwordFormMessage" role="status"></p>
+                <div class="admin-modal-actions">
+                    <button class="secondary-button" id="cancelPassword" type="button">Batal</button>
+                    <button class="primary-button" id="savePassword" type="submit">Perbarui Password</button>
+                </div>
+            </form>
+        </section>
+    </div>
 </body>
+
 </html>

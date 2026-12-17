@@ -100,78 +100,101 @@
     ["accounts", "Manajemen Akun", "/admin/accounts.html", "primary"]
   ];
 
-  const current = path.split("/").pop();
+  const ROLE_CACHE_KEY = "kammari_is_primary_admin";
+  const getCachedPrimary = () => {
+    try { return sessionStorage.getItem(ROLE_CACHE_KEY) === "1"; } catch { return false; }
+  };
+  const setCachedPrimary = (isPrimary) => {
+    try { sessionStorage.setItem(ROLE_CACHE_KEY, isPrimary ? "1" : "0"); } catch {}
+  };
+  const clearCachedPrimary = () => {
+    try { sessionStorage.removeItem(ROLE_CACHE_KEY); } catch {}
+  };
+
+  const cachedPrimary = getCachedPrimary();
+  const applyPrimaryVisibility = (isPrimary) => {
+    sidebar
+      .querySelectorAll("[data-primary-admin]")
+      .forEach(element => {
+        element.hidden = !isPrimary;
+      });
+  };
 
   // ==========================================
-  // 4. BANGUN SIDEBAR
+  // 4. INISIALISASI SIDEBAR TANPA MENGGANTI LOGO/BRAND
   // ==========================================
 
-  sidebar.innerHTML = `
-    <div class="sidebar-main">
+  if (!sidebar.querySelector(".sidebar-nav")) {
+    const current = path.split("/").pop();
+    sidebar.innerHTML = `
+      <div class="sidebar-main">
 
-      <a
-        href="/admin/dashboard.html"
-        class="sidebar-brand"
-        aria-label="Kammari Admin">
+        <a
+          href="/admin/dashboard.html"
+          class="sidebar-brand"
+          aria-label="Kammari Admin">
 
-        <span
-          class="brand-logo"
-          role="img"
-          aria-label="Kammari">
-        </span>
+          <span
+            class="brand-logo"
+            role="img"
+            aria-label="Kammari">
+          </span>
 
-      </a>
+        </a>
 
-      <nav class="sidebar-nav" aria-label="Navigasi utama">
+        <nav class="sidebar-nav" aria-label="Navigasi utama">
 
-        ${items.map(([ico, label, href, access]) => {
-          const active = current === href.split("/").pop();
+          ${items.map(([ico, label, href, access]) => {
+            const active = current === href.split("/").pop();
 
-          return `
-            <a
-              class="nav-link ${active ? "active" : ""}"
-              href="${href}"
-              ${active ? 'aria-current="page"' : ""}
-              ${access ? 'data-primary-admin' : ""}>
+            return `
+              <a
+                class="nav-link ${active ? "active" : ""}"
+                href="${href}"
+                ${active ? 'aria-current="page"' : ""}
+                ${access ? (cachedPrimary ? 'data-primary-admin' : 'data-primary-admin hidden') : ""}>
 
-              ${svg(ico)}
-              <span>${label}</span>
+                ${svg(ico)}
+                <span>${label}</span>
 
-            </a>
-          `;
-        }).join("")}
+              </a>
+            `;
+          }).join("")}
 
-      </nav>
+        </nav>
 
-    </div>
+      </div>
 
-    <div class="sidebar-bottom">
+      <div class="sidebar-bottom">
 
-      <a
-        class="admin-website-link"
-        href="/index.html"
-        target="_blank"
-        rel="noopener">
+        <a
+          class="admin-website-link"
+          href="/index.html"
+          target="_blank"
+          rel="noopener">
 
-        ${svg("external")}
-        <span>Lihat Website</span>
+          ${svg("external")}
+          <span>Lihat Website</span>
 
-      </a>
+        </a>
 
-      <button
-        type="button"
-        class="logout-button"
-        id="adminLogoutButton">
+        <button
+          type="button"
+          class="logout-button"
+          id="adminLogoutButton">
 
-        ${svg("logout")}
-        <span>Keluar</span>
+          ${svg("logout")}
+          <span>Keluar</span>
 
-      </button>
+        </button>
 
-      <small>© 2026 Kammari</small>
+        <small>© 2026 Kammari</small>
 
-    </div>
-  `;
+      </div>
+    `;
+  } else {
+    applyPrimaryVisibility(cachedPrimary);
+  }
 
   // ==========================================
   // 5. HAPUS SEMUA HEADER ADMIN
@@ -186,25 +209,33 @@
   });
 
   // ==========================================
-  // 6. TOMBOL NAVIGASI MOBILE
-  // Tidak menggunakan header.
+  // 6. HEADER & TOMBOL NAVIGASI MOBILE
+  // Kiri: tombol sidebar, kanan: logo KAMMARI.
   // ==========================================
 
-  document.querySelectorAll(".mobile-nav-toggle").forEach(el => el.remove());
+  document.querySelectorAll(".mobile-admin-header, .mobile-nav-toggle").forEach(el => el.remove());
 
-  const mobileToggle = document.createElement("button");
+  const mobileHeader = document.createElement("header");
+  mobileHeader.className = "mobile-admin-header";
+  mobileHeader.id = "mobileAdminHeader";
+  mobileHeader.innerHTML = `
+    <button
+      type="button"
+      class="mobile-nav-toggle"
+      id="mobileNavToggle"
+      aria-label="Buka navigasi"
+      aria-controls="sidebar"
+      aria-expanded="false">
+      ${svg("hamburger")}
+    </button>
+    <a class="mobile-header-brand" href="/admin/dashboard.html" aria-label="Kammari Admin">
+      <span class="brand-logo" role="img" aria-label="KAMMARI"></span>
+    </a>
+  `;
 
-  mobileToggle.type = "button";
-  mobileToggle.className = "mobile-nav-toggle";
-  mobileToggle.id = "mobileNavToggle";
+  document.body.appendChild(mobileHeader);
 
-  mobileToggle.setAttribute("aria-label", "Buka navigasi");
-  mobileToggle.setAttribute("aria-controls", "sidebar");
-  mobileToggle.setAttribute("aria-expanded", "false");
-
-  mobileToggle.innerHTML = svg("hamburger");
-
-  document.body.appendChild(mobileToggle);
+  const mobileToggle = mobileHeader.querySelector("#mobileNavToggle");
 
   // ==========================================
   // 7. BACKDROP
@@ -277,7 +308,7 @@
   // ==========================================
 
   const logoutButton =
-    sidebar.querySelector("#adminLogoutButton");
+    sidebar.querySelector("#adminLogoutButton, #logoutButton, .logout-button");
 
   logoutButton?.addEventListener("click", async () => {
 
@@ -307,6 +338,7 @@
         throw new Error("Logout gagal.");
       }
 
+      clearCachedPrimary();
       location.replace("/admin/login.html");
 
     } catch (error) {
@@ -327,6 +359,7 @@
     .then(response => {
 
       if (response.status === 401 || response.status === 403) {
+        clearCachedPrimary();
         location.replace("/admin/login.html");
         return null;
       }
@@ -343,13 +376,10 @@
       if (!admin) return;
 
       // Hanya Admin Utama yang dapat melihat menu tertentu.
-      if (!admin.isPrimaryAdmin) {
-        sidebar
-          .querySelectorAll("[data-primary-admin]")
-          .forEach(element => {
-            element.hidden = true;
-          });
-      }
+      const isPrimaryAdmin =
+        admin.role === "ADMIN" && admin.isPrimaryAdmin === true;
+      setCachedPrimary(isPrimaryAdmin);
+      applyPrimaryVisibility(isPrimaryAdmin);
 
       // Nama admin jika digunakan pada halaman.
       document.querySelectorAll("[data-admin-name]")

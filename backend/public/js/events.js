@@ -674,6 +674,7 @@
           </div>
         </div>
       </div>
+      <p class="next-event-popup__hint">Klik dimana saja untuk menutup pop up</p>
     `;
 
     $("h2", dialog).textContent = nextEvent.title;

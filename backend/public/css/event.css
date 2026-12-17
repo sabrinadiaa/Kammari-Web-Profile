@@ -609,14 +609,13 @@
 
 .next-event-popup {
   width: min(92vw, 760px);
-  max-height: 90vh;
+  max-height: 92vh;
   padding: 0;
   border: none;
-  border-radius: 22px;
-  overflow: auto;
-  background: var(--paper);
+  border-radius: 0;
+  overflow: visible;
+  background: transparent;
   color: var(--espresso);
-  box-shadow: 0 25px 80px rgba(20, 10, 5, 0.25);
 }
 
 .next-event-popup::backdrop {
@@ -632,6 +631,20 @@
 .next-event-popup__layout {
   display: grid;
   grid-template-columns: 0.9fr 1fr;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--paper);
+  box-shadow: 0 25px 80px rgba(20, 10, 5, 0.25);
+}
+
+.next-event-popup__hint {
+  margin: 14px 0 0;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.88);
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  pointer-events: none;
 }
 
 .next-event-popup__photo {

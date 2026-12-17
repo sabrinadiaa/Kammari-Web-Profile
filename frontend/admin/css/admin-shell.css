@@ -31,7 +31,8 @@
     min-width: 0;
 }
 
-/* Jangan tampilkan tombol mobile di desktop */
+/* Jangan tampilkan header/tombol mobile di desktop */
+.mobile-admin-header,
 .mobile-nav-toggle {
     display: none !important;
 }
@@ -75,33 +76,67 @@
         transform: translateX(0) !important;
     }
 
-    /* Tombol hamburger mengambang */
-    .mobile-nav-toggle {
+    /* Header mobile: kiri tombol sidebar, tengah logo KAMMARI */
+    .mobile-admin-header {
         display: flex !important;
 
         position: fixed !important;
-        top: 14px;
-        left: 14px;
+        top: 0;
+        left: 0;
+        right: 0;
 
-        width: 44px;
-        height: 44px;
+        height: 64px;
+        padding: 0 16px;
+
+        align-items: center;
+        justify-content: flex-start;
+
+        background: var(--coffee, #2B1A12);
+        border-bottom: 1px solid rgba(248, 243, 236, .14);
+        box-shadow: 0 3px 12px rgba(48, 27, 18, .12);
+
+        z-index: 1200;
+    }
+
+    .mobile-header-brand {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .mobile-header-brand .brand-logo {
+        display: block;
+        width: 132px;
+        height: 26px;
+        background-color: var(--paper, #F8F3EC);
+        -webkit-mask: var(--logo-mask) center center / contain no-repeat;
+        mask: var(--logo-mask) center center / contain no-repeat;
+    }
+
+    /* Tombol hamburger di sisi kiri header mobile */
+    .mobile-nav-toggle {
+        display: flex !important;
+        position: static !important;
+
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
 
         align-items: center;
         justify-content: center;
 
         padding: 0;
 
-        border: 1px solid #E5DDD5;
-        border-radius: 11px;
+        border: 0;
+        border-radius: 10px;
 
-        background: #FFFEFC;
-        color: #382218;
-
-        box-shadow: 0 3px 12px rgba(48, 27, 18, .12);
+        background: transparent;
+        color: #FFFFFF;
 
         cursor: pointer;
-        z-index: 1200;
-
         -webkit-tap-highlight-color: transparent;
     }
 
@@ -137,11 +172,11 @@
         visibility: visible;
     }
 
-    /* Konten tidak tertutup tombol hamburger */
+    /* Konten tidak tertutup header mobile */
     .main-wrapper > .admin-page,
     .main-wrapper > .dashboard-content,
     .main-wrapper > .owner-content {
-        padding-top: 72px !important;
+        padding-top: 80px !important;
     }
 
 }
@@ -156,11 +191,25 @@
         width: 260px !important;
     }
 
+    .mobile-admin-header {
+        height: 60px;
+        padding: 0 12px;
+    }
+
+    .mobile-header-brand .brand-logo {
+        width: 118px;
+        height: 24px;
+    }
+
     .mobile-nav-toggle {
-        top: 12px;
-        left: 12px;
-        width: 42px;
-        height: 42px;
+        width: 38px;
+        height: 38px;
+    }
+
+    .main-wrapper > .admin-page,
+    .main-wrapper > .dashboard-content,
+    .main-wrapper > .owner-content {
+        padding-top: 76px !important;
     }
 
 }
